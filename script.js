@@ -73,8 +73,8 @@ function pigIllustration(friend) {
     <g stroke="#ad8c7e" stroke-width="1.2" stroke-linecap="round" opacity=".7">
       <path d="M103 136l-24-4m24 8l-24 2m68-6l24-4m-24 8l24 2"/>
     </g>
-    <ellipse class="fur" cx="83" cy="181" rx="20" ry="12"/>
-    <ellipse class="fur" cx="167" cy="181" rx="20" ry="12"/>
+    <ellipse class="fur paw-left" cx="83" cy="181" rx="20" ry="12"/>
+    <ellipse class="fur paw-right" cx="167" cy="181" rx="20" ry="12"/>
     <path d="M75 183h3m5 1h3m73 0h3m5-1h3" stroke="#b37c68" stroke-width="2" stroke-linecap="round" opacity=".55"/>
   </svg>`;
 }
@@ -83,6 +83,27 @@ function portrait(friend) {
   const hideout = friend.motion === "peek" ? '<svg class="hideout" viewBox="0 0 220 100" aria-hidden="true"><path d="M10 100V53Q10 10 110 10t100 43v47z" fill="#c5906c"/><path d="M20 53Q110 -8 200 53" fill="none" stroke="#ad795b" stroke-width="5"/><path d="M70 100V77a40 40 0 0 1 80 0v23z" fill="#845f4c"/><path d="M30 66h24m111 0h24" stroke="#dfad86" stroke-width="4" stroke-linecap="round"/></svg>' : "";
   return `<div class="portrait"><span class="sparkle one">✦</span><span class="sparkle two">✳</span><span class="sound-bubble">${friend.sound}</span>${pigIllustration(friend)}${hideout}</div>`;
 }
+
+const parade = document.querySelector(".parade");
+const paradeTrack = parade.querySelector(".parade-track");
+for (const friend of friends) {
+  const pig = document.createElement("div");
+  pig.className = `parade-pig card ${friend.id}`;
+  pig.innerHTML = `${pigIllustration(friend)}<span>${friend.name}</span>`;
+  paradeTrack.append(pig);
+}
+
+function playParade() {
+  parade.classList.remove("running");
+  void parade.offsetWidth;
+  parade.classList.add("running");
+}
+
+paradeTrack.addEventListener("animationend", event => {
+  if (event.target === paradeTrack && event.animationName === "parade-run") parade.classList.remove("running");
+});
+parade.querySelector(".parade-replay").addEventListener("click", playParade);
+playParade();
 
 function playFriend(friend, button) {
   status.textContent = friend.action ? `${friend.name} ${friend.action}${friend.audio ? "" : " (Movement only.)"}` : `${friend.name} says ${friend.sound}`;
