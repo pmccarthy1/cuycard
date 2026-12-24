@@ -1,11 +1,11 @@
 const friends = [
-  { id: "biscuit", name: "Biscuit", tag: "THE CHATTERBOX", description: "Always has a lot to squeak about", sound: "Wheek wheek!", audio: "assets/wheek.mp3" },
-  { id: "mochi", name: "Mochi", tag: "THE SWEETHEART", description: "A little fluffball full of love", sound: "Purr purr!", audio: "assets/happy.mp3" },
-  { id: "pepper", name: "Pepper", tag: "THE DREAMER", description: "A tiny pal with a big imagination", sound: "Chirp chirp!", audio: "assets/chirp.mp3" },
-  { id: "poppy", name: "Poppy", tag: "THE POPCORNER", description: "Loves a joyful jump and twist", sound: "Popcorn!", motion: "popcorn", action: "does a popcorn jump!" },
-  { id: "clover", name: "Clover", tag: "THE PEEKABOO", description: "Loves a cozy little hideout", sound: "Peekaboo!", motion: "peek", action: "hides and peeks out!" },
-  { id: "truffle", name: "Truffle", tag: "THE STRUTTER", description: "Has a very wiggly walk", sound: "Rumble strut!", motion: "strut", action: "does a rumble-strut!" },
-  { id: "pickle", name: "Pickle", tag: "THE GRUMP", description: "A little chatter means give me space", sound: "Chatter chatter!", motion: "chatter", action: "chatters their teeth!", audio: "assets/chatter.mp3" }
+  { id: "biscuit", name: "Biscuit", coat: "Golden & cream bicolor", tag: "THE CHATTERBOX", description: "Always has a lot to squeak about", sound: "Wheek wheek!", audio: "assets/wheek.mp3" },
+  { id: "mochi", name: "Mochi", coat: "Self cream", tag: "THE SWEETHEART", description: "A little fluffball full of love", sound: "Purr purr!", audio: "assets/happy.mp3" },
+  { id: "pepper", name: "Pepper", coat: "Chocolate & cream bicolor", tag: "THE DREAMER", description: "A tiny pal with a big imagination", sound: "Chirp chirp!", audio: "assets/chirp.mp3" },
+  { id: "poppy", name: "Poppy", coat: "Black & white bicolor", tag: "THE POPCORNER", description: "Loves a joyful jump and twist", sound: "Popcorn!", motion: "popcorn", action: "does a popcorn jump!" },
+  { id: "clover", name: "Clover", coat: "Fawn & cream bicolor", tag: "THE PEEKABOO", description: "Loves a cozy little hideout", sound: "Peekaboo!", motion: "peek", action: "hides and peeks out!" },
+  { id: "truffle", name: "Truffle", coat: "Chocolate, tan & cream tricolor", tag: "THE STRUTTER", description: "Has a very wiggly walk", sound: "Rumble strut!", motion: "strut", action: "does a rumble-strut!" },
+  { id: "pickle", name: "Pickle", coat: "Black & rust patches", tag: "THE GRUMP", description: "A little chatter means give me space", sound: "Chatter chatter!", motion: "chatter", action: "chatters their teeth!", audio: "assets/chatter.mp3" }
 ];
 
 const questions = [
@@ -45,7 +45,12 @@ function shuffle(items) {
   return result;
 }
 
-function pigIllustration() {
+function pigIllustration(friend) {
+  const markings = {
+    poppy: '<path d="M66 59C82 46 99 42 119 43c9 20 1 36-8 47-8 10-10 26-18 37-8 10-24 8-35-1-12-10-17-23-14-38 3-13 10-22 22-29z" fill="#454144"/>',
+    truffle: '<path d="M45 87c10-21 25-32 44-37-4 17-11 26-13 44-1 16-2 28-14 36-10 7-20 1-24-9-4-10-1-23 7-34z" fill="#604b45"/>',
+    pickle: '<path d="M48 75c12-14 25-19 38-23-4 15-13 26-13 40-1 13 0 25-11 33-10 7-21 2-25-8-4-11 1-28 11-42z" fill="#4a3e3a"/><path d="M179 65c17 10 28 24 31 43 2 12-6 22-17 19-9-3-13-15-16-26-3-13-7-26 2-36z" fill="#4a3e3a"/>'
+  };
   return `<svg class="pig" viewBox="0 0 250 220" aria-hidden="true">
     <ellipse cx="70" cy="176" rx="26" ry="15" fill="#b67e68" opacity=".55"/>
     <ellipse cx="181" cy="176" rx="26" ry="15" fill="#b67e68" opacity=".55"/>
@@ -53,9 +58,10 @@ function pigIllustration() {
     <ellipse class="ear" cx="198" cy="67" rx="25" ry="30" transform="rotate(27 198 67)"/>
     <ellipse class="fur" cx="125" cy="119" rx="91" ry="77"/>
     <path class="patch" d="M125 43c-28 0-48 18-51 49-4 36 11 67 51 84 40-17 55-48 51-84-3-31-23-49-51-49z"/>
+    ${markings[friend.id] || ""}
     <ellipse class="fur" cx="54" cy="142" rx="23" ry="20"/>
     <ellipse class="fur" cx="196" cy="142" rx="23" ry="20"/>
-    <ellipse cx="88" cy="112" rx="8" ry="10" fill="#4a3732"/>
+    <ellipse class="left-eye" cx="88" cy="112" rx="8" ry="10" fill="#4a3732"/>
     <ellipse cx="162" cy="112" rx="8" ry="10" fill="#4a3732"/>
     <circle cx="90" cy="109" r="2.8" fill="#fff"/><circle cx="164" cy="109" r="2.8" fill="#fff"/>
     <ellipse cx="70" cy="132" rx="12" ry="6" fill="#eaa19c" opacity=".55"/>
@@ -75,7 +81,7 @@ function pigIllustration() {
 
 function portrait(friend) {
   const hideout = friend.motion === "peek" ? '<svg class="hideout" viewBox="0 0 220 100" aria-hidden="true"><path d="M10 100V53Q10 10 110 10t100 43v47z" fill="#c5906c"/><path d="M20 53Q110 -8 200 53" fill="none" stroke="#ad795b" stroke-width="5"/><path d="M70 100V77a40 40 0 0 1 80 0v23z" fill="#845f4c"/><path d="M30 66h24m111 0h24" stroke="#dfad86" stroke-width="4" stroke-linecap="round"/></svg>' : "";
-  return `<div class="portrait"><span class="sparkle one">✦</span><span class="sparkle two">✳</span><span class="sound-bubble">${friend.sound}</span>${pigIllustration()}${hideout}</div>`;
+  return `<div class="portrait"><span class="sparkle one">✦</span><span class="sparkle two">✳</span><span class="sound-bubble">${friend.sound}</span>${pigIllustration(friend)}${hideout}</div>`;
 }
 
 function playFriend(friend, button) {
@@ -109,8 +115,8 @@ function renderSlots(placedIndex = -1) {
     if (friend) {
       button.className = `card ${friend.id}${index === placedIndex ? " landed" : ""}`;
       button.dataset.motion = friend.motion || "bounce";
-      button.setAttribute("aria-label", `${friend.name}: ${friend.action || friend.sound}${friend.audio ? ", sound and movement" : ", movement only"}`);
-      button.innerHTML = `${portrait(friend)}<div class="card-info"><div><div class="name-row"><span class="name">${friend.name}</span><span class="tag">${friend.tag}</span></div><span class="description">${friend.description}</span><span class="card-kind">${friend.audio ? "SOUND + MOVEMENT" : "MOVEMENT ONLY"}</span></div><span class="play-icon" aria-hidden="true">▶</span></div>`;
+      button.setAttribute("aria-label", `${friend.name}, ${friend.coat}: ${friend.action || friend.sound}${friend.audio ? ", sound and movement" : ", movement only"}`);
+      button.innerHTML = `${portrait(friend)}<div class="card-info"><div><div class="name-row"><span class="name">${friend.name}</span><span class="tag">${friend.tag}</span></div><span class="coat">Coat: ${friend.coat}</span><span class="description">${friend.description}</span><span class="card-kind">${friend.audio ? "SOUND + MOVEMENT" : "MOVEMENT ONLY"}</span></div><span class="play-icon" aria-hidden="true">▶</span></div>`;
       button.addEventListener("click", () => playFriend(friend, button));
       button.addEventListener("animationend", event => {
         if (event.target.classList.contains("pig")) button.classList.remove("playing");
@@ -146,8 +152,8 @@ function renderDeck() {
     card.type = "button";
     card.className = `reward-card card ${reward.id}`;
     card.draggable = true;
-    card.setAttribute("aria-label", `${reward.name} card. Drag to an empty slot, or select an empty slot to place it.`);
-    card.innerHTML = `${portrait(reward)}<div class="reward-name">${reward.name} <span>✦</span></div>`;
+    card.setAttribute("aria-label", `${reward.name}, ${reward.coat} card. Drag to an empty slot, or select an empty slot to place it.`);
+    card.innerHTML = `${portrait(reward)}<div class="reward-name">${reward.name} <span>✦</span><small>${reward.coat}</small></div>`;
     card.addEventListener("dragstart", event => {
       event.dataTransfer.setData("text/plain", reward.id);
       event.dataTransfer.effectAllowed = "move";
