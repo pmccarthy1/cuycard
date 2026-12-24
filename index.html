@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf8ef">
+  <title>Wheek &amp; Friends</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Wheek and Friends home"><span class="brand-icon">✿</span> wheek<span>&amp;</span>friends</a>
+      <div class="top-note"><span class="online-dot"></span> A LITTLE HAPPY PLACE</div>
+      <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Mute sounds"><span aria-hidden="true">♫</span> <span class="sound-label">Sound on</span></button>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span>✦</span> A LITTLE GAME OF DISCOVERY <span>✦</span></div>
+        <h1>Little cards.<br><em>Big squeaks.</em></h1>
+        <p>Answer a guinea pig question to find a surprise friend.<br>Collect them all to discover their sounds and moves!</p>
+      </section>
+
+      <section class="game-board" aria-label="Guinea pig quiz and card deck">
+        <div class="quiz-panel">
+          <div class="panel-top"><span class="section-kicker">✦ THE GUINEA PIG QUIZ</span><span class="step-badge" id="question-number"></span></div>
+          <div id="quiz"></div>
+          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+        </div>
+        <div class="deck-panel">
+          <span class="section-kicker">YOUR SURPRISE CARD</span>
+          <div class="deck-stage" id="deck-stage"></div>
+          <p id="deck-hint">Answer correctly to reveal a friend!</p>
+        </div>
+      </section>
+
+      <section class="play-area" aria-label="Guinea pig collection">
+        <div class="section-heading">
+          <div><span class="section-kicker">THE SQUEAK SQUAD</span><h2>Your little collection <span>✳</span></h2><p class="collection-instruction">Drop a card into an empty slot, or tap a slot to place it.</p></div>
+          <div class="collection"><span class="collection-heart">♥</span><span><strong id="discovered">0</strong> / <span id="total">7</span> collected</span></div>
+        </div>
+        <div class="cards" id="cards"></div>
+        <div class="status" id="status" role="status" aria-live="polite">Your new friends are waiting to be discovered! ♡</div>
+        <button class="restart" id="restart" type="button" hidden>↻ Play again</button>
+      </section>
+
+      <section class="bottom-note">
+        <span class="flower">✿</span>
+        <div><strong>Made for little moments of joy.</strong><p>Real squeaks, imaginary friends, and a whole lot of love.</p></div>
+        <span class="flower small">✳</span>
+      </section>
+    </main>
+    <footer><span>© WHEEK &amp; FRIENDS <span class="footer-heart">♥</span> MADE WITH LOVE</span><span>Sound recordings by <a href="https://commons.wikimedia.org/wiki/User:The_undertow">The undertow</a>, public domain · <a href="https://commons.wikimedia.org/wiki/Category:Audio_files_of_Cavia">Sources</a></span></footer>
+  </div>
+</body>
+</html>

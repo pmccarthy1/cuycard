@@ -1,0 +1,270 @@
+const friends = [
+  { id: "biscuit", name: "Biscuit", tag: "THE CHATTERBOX", description: "Always has a lot to squeak about", sound: "Wheek wheek!", audio: "assets/wheek.mp3" },
+  { id: "mochi", name: "Mochi", tag: "THE SWEETHEART", description: "A little fluffball full of love", sound: "Purr purr!", audio: "assets/happy.mp3" },
+  { id: "pepper", name: "Pepper", tag: "THE DREAMER", description: "A tiny pal with a big imagination", sound: "Chirp chirp!", audio: "assets/chirp.mp3" },
+  { id: "poppy", name: "Poppy", tag: "THE POPCORNER", description: "Loves a joyful jump and twist", sound: "Popcorn!", motion: "popcorn", action: "does a popcorn jump!" },
+  { id: "clover", name: "Clover", tag: "THE PEEKABOO", description: "Loves a cozy little hideout", sound: "Peekaboo!", motion: "peek", action: "hides and peeks out!" },
+  { id: "truffle", name: "Truffle", tag: "THE STRUTTER", description: "Has a very wiggly walk", sound: "Rumble strut!", motion: "strut", action: "does a rumble-strut!" },
+  { id: "pickle", name: "Pickle", tag: "THE GRUMP", description: "A little chatter means give me space", sound: "Chatter chatter!", motion: "chatter", action: "chatters their teeth!", audio: "assets/chatter.mp3" }
+];
+
+const questions = [
+  { question: "What should make up most of a guinea pig's diet?", answers: ["Fresh hay", "Cheese", "Bread"], correct: "Fresh hay", fact: "Guinea pigs need plenty of fresh hay every day." },
+  { question: "Which vitamin do guinea pigs need in their diet?", answers: ["Vitamin C", "Vitamin D only", "Vitamin B12 only"], correct: "Vitamin C", fact: "Like humans, guinea pigs can't make their own vitamin C." },
+  { question: "What kind of company do guinea pigs usually enjoy?", answers: ["Other guinea pigs", "Being alone all the time", "A bowl of pebbles"], correct: "Other guinea pigs", fact: "Guinea pigs are social animals and enjoy guinea pig company." },
+  { question: "What is a guinea pig's joyful jump often called?", answers: ["Popcorning", "Moonwalking", "Tap dancing"], correct: "Popcorning", fact: "A happy guinea pig may suddenly jump and twist, like popcorn popping." },
+  { question: "What can help a guinea pig feel safe?", answers: ["A cozy hideout", "A loud alarm", "An empty open cage"], correct: "A cozy hideout", fact: "Guinea pigs are prey animals and appreciate places to hide." },
+  { question: "What can rumble-strutting be part of?", answers: ["Courtship or dominance", "Learning to fly", "Growing longer ears"], correct: "Courtship or dominance", fact: "Rumble-strutting can be part of courtship or social displays." },
+  { question: "What might teeth chattering mean?", answers: ["Please give me space", "I want a dance lesson", "I'm asking for a bath"], correct: "Please give me space", fact: "Teeth chattering can be a warning that a guinea pig feels threatened or annoyed." }
+];
+
+const cards = document.querySelector("#cards");
+const quiz = document.querySelector("#quiz");
+const feedback = document.querySelector("#feedback");
+const status = document.querySelector("#status");
+const deckStage = document.querySelector("#deck-stage");
+const deckHint = document.querySelector("#deck-hint");
+const toggle = document.querySelector(".sound-toggle");
+const sounds = new Map(friends.filter(friend => friend.audio).map(friend => [friend.id, new Audio(friend.audio)]));
+let muted = false;
+let currentSound = null;
+let playRequest = 0;
+let shuffledFriends;
+let shuffledQuestions;
+let slots;
+let reward;
+let round;
+let phase;
+
+function shuffle(items) {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+function pigIllustration() {
+  return `<svg class="pig" viewBox="0 0 250 220" aria-hidden="true">
+    <ellipse cx="70" cy="176" rx="26" ry="15" fill="#b67e68" opacity=".55"/>
+    <ellipse cx="181" cy="176" rx="26" ry="15" fill="#b67e68" opacity=".55"/>
+    <ellipse class="ear" cx="52" cy="67" rx="25" ry="30" transform="rotate(-27 52 67)"/>
+    <ellipse class="ear" cx="198" cy="67" rx="25" ry="30" transform="rotate(27 198 67)"/>
+    <ellipse class="fur" cx="125" cy="119" rx="91" ry="77"/>
+    <path class="patch" d="M125 43c-28 0-48 18-51 49-4 36 11 67 51 84 40-17 55-48 51-84-3-31-23-49-51-49z"/>
+    <ellipse class="fur" cx="54" cy="142" rx="23" ry="20"/>
+    <ellipse class="fur" cx="196" cy="142" rx="23" ry="20"/>
+    <ellipse cx="88" cy="112" rx="8" ry="10" fill="#4a3732"/>
+    <ellipse cx="162" cy="112" rx="8" ry="10" fill="#4a3732"/>
+    <circle cx="90" cy="109" r="2.8" fill="#fff"/><circle cx="164" cy="109" r="2.8" fill="#fff"/>
+    <ellipse cx="70" cy="132" rx="12" ry="6" fill="#eaa19c" opacity=".55"/>
+    <ellipse cx="180" cy="132" rx="12" ry="6" fill="#eaa19c" opacity=".55"/>
+    <ellipse cx="113" cy="137" rx="17" ry="12" fill="#fffaf1"/>
+    <ellipse cx="137" cy="137" rx="17" ry="12" fill="#fffaf1"/>
+    <path d="M119 130 Q125 126 131 130 Q130 137 125 138 Q120 137 119 130" fill="#b67c79"/>
+    <path d="M125 138v5m0 0q-5 5-9 0m9 0q5 5 9 0" fill="none" stroke="#9e7165" stroke-width="1.5" stroke-linecap="round"/>
+    <g stroke="#ad8c7e" stroke-width="1.2" stroke-linecap="round" opacity=".7">
+      <path d="M103 136l-24-4m24 8l-24 2m68-6l24-4m-24 8l24 2"/>
+    </g>
+    <ellipse class="fur" cx="83" cy="181" rx="20" ry="12"/>
+    <ellipse class="fur" cx="167" cy="181" rx="20" ry="12"/>
+    <path d="M75 183h3m5 1h3m73 0h3m5-1h3" stroke="#b37c68" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+  </svg>`;
+}
+
+function portrait(friend) {
+  const hideout = friend.motion === "peek" ? '<svg class="hideout" viewBox="0 0 220 100" aria-hidden="true"><path d="M10 100V53Q10 10 110 10t100 43v47z" fill="#c5906c"/><path d="M20 53Q110 -8 200 53" fill="none" stroke="#ad795b" stroke-width="5"/><path d="M70 100V77a40 40 0 0 1 80 0v23z" fill="#845f4c"/><path d="M30 66h24m111 0h24" stroke="#dfad86" stroke-width="4" stroke-linecap="round"/></svg>' : "";
+  return `<div class="portrait"><span class="sparkle one">✦</span><span class="sparkle two">✳</span><span class="sound-bubble">${friend.sound}</span>${pigIllustration()}${hideout}</div>`;
+}
+
+function playFriend(friend, button) {
+  status.textContent = friend.action ? `${friend.name} ${friend.action}${friend.audio ? "" : " (Movement only.)"}` : `${friend.name} says ${friend.sound}`;
+  button.classList.remove("playing");
+  void button.offsetWidth;
+  button.classList.add("playing");
+  playRequest++;
+  if (currentSound) {
+    currentSound.pause();
+    currentSound.currentTime = 0;
+    currentSound = null;
+  }
+  if (!muted && friend.audio) {
+    currentSound = sounds.get(friend.id);
+    currentSound.currentTime = 0;
+    const request = playRequest;
+    currentSound.play().catch(error => {
+      if (request === playRequest && error.name !== "AbortError") {
+        status.textContent = `Couldn't play ${friend.name}'s sound. Please check your browser's audio settings.`;
+      }
+    });
+  }
+}
+
+function renderSlots(placedIndex = -1) {
+  cards.replaceChildren();
+  slots.forEach((friend, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    if (friend) {
+      button.className = `card ${friend.id}${index === placedIndex ? " landed" : ""}`;
+      button.dataset.motion = friend.motion || "bounce";
+      button.setAttribute("aria-label", `${friend.name}: ${friend.action || friend.sound}${friend.audio ? ", sound and movement" : ", movement only"}`);
+      button.innerHTML = `${portrait(friend)}<div class="card-info"><div><div class="name-row"><span class="name">${friend.name}</span><span class="tag">${friend.tag}</span></div><span class="description">${friend.description}</span><span class="card-kind">${friend.audio ? "SOUND + MOVEMENT" : "MOVEMENT ONLY"}</span></div><span class="play-icon" aria-hidden="true">▶</span></div>`;
+      button.addEventListener("click", () => playFriend(friend, button));
+      button.addEventListener("animationend", event => {
+        if (event.target.classList.contains("pig")) button.classList.remove("playing");
+      });
+    } else {
+      button.className = "empty-slot";
+      button.setAttribute("aria-label", `Empty collection slot ${index + 1}${reward ? ", place your card here" : ""}`);
+      button.innerHTML = `<span class="slot-star">✳</span><strong>YOUR NEXT FRIEND</strong><span>Slot ${index + 1}</span>`;
+      button.addEventListener("click", () => placeReward(index));
+      button.addEventListener("dragover", event => {
+        if (phase === "reward") {
+          event.preventDefault();
+          event.dataTransfer.dropEffect = "move";
+          button.classList.add("drag-over");
+        }
+      });
+      button.addEventListener("dragleave", () => button.classList.remove("drag-over"));
+      button.addEventListener("drop", event => {
+        event.preventDefault();
+        button.classList.remove("drag-over");
+        if (reward && event.dataTransfer.getData("text/plain") === reward.id) placeReward(index);
+      });
+    }
+    cards.append(button);
+  });
+  document.querySelector("#discovered").textContent = slots.filter(Boolean).length;
+}
+
+function renderDeck() {
+  deckStage.replaceChildren();
+  if (phase === "reward") {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = `reward-card card ${reward.id}`;
+    card.draggable = true;
+    card.setAttribute("aria-label", `${reward.name} card. Drag to an empty slot, or select an empty slot to place it.`);
+    card.innerHTML = `${portrait(reward)}<div class="reward-name">${reward.name} <span>✦</span></div>`;
+    card.addEventListener("dragstart", event => {
+      event.dataTransfer.setData("text/plain", reward.id);
+      event.dataTransfer.effectAllowed = "move";
+    });
+    card.addEventListener("click", () => {
+      status.textContent = `Now choose an empty slot for ${reward.name}.`;
+      cards.querySelector(".empty-slot")?.focus();
+    });
+    deckStage.append(card);
+    deckHint.textContent = "Drag your card to a slot, or tap an empty slot!";
+  } else if (phase === "complete") {
+    deckStage.innerHTML = '<div class="deck-complete" aria-hidden="true">♥</div>';
+    deckHint.textContent = "The whole squeak squad is here!";
+  } else {
+    deckStage.innerHTML = `<div class="deck-stack${phase === "shuffling" ? " shuffling" : ""}" aria-hidden="true"><div class="deck-back back-one"></div><div class="deck-back back-two"></div><div class="deck-back back-front"><span>✿</span><small>WHEEK & FRIENDS</small></div></div>`;
+    deckHint.textContent = phase === "shuffling" ? "Shuffling your surprise..." : "Answer correctly to reveal a friend!";
+  }
+}
+
+function renderQuiz() {
+  document.querySelector("#question-number").textContent = phase === "complete" ? "ALL FRIENDS FOUND" : `QUESTION ${round + 1} OF ${questions.length}`;
+  quiz.replaceChildren();
+  if (phase === "complete") {
+    quiz.innerHTML = `<h3>What a lovely little bunch!</h3><p class="quiz-subtitle">You collected all ${friends.length} friends! Tap their cards to see their moves and hear the sound cards.</p>`;
+    document.querySelector("#restart").hidden = false;
+    return;
+  }
+  const question = shuffledQuestions[round];
+  const heading = document.createElement("h3");
+  heading.textContent = question.question;
+  quiz.append(heading);
+  const options = document.createElement("div");
+  options.className = "answers";
+  question.answers.forEach(answer => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "answer";
+    button.textContent = answer;
+    button.disabled = phase !== "quiz";
+    button.addEventListener("click", () => {
+      if (answer !== question.correct) {
+        feedback.textContent = "Not quite! Give another answer a try.";
+        button.classList.add("incorrect");
+        return;
+      }
+      feedback.textContent = `That's right! ${question.fact}`;
+      phase = "shuffling";
+      renderQuiz();
+      renderDeck();
+      setTimeout(() => {
+        reward = shuffledFriends[round];
+        phase = "reward";
+        renderDeck();
+        renderSlots();
+        status.textContent = `${reward.name} is ready! Drag the card to an empty slot, or tap a slot.`;
+        deckStage.querySelector(".reward-card").focus();
+      }, 800);
+    });
+    options.append(button);
+  });
+  quiz.append(options);
+}
+
+function placeReward(index) {
+  if (phase !== "reward" || !reward || slots[index]) return;
+  const name = reward.name;
+  slots[index] = reward;
+  reward = null;
+  round++;
+  phase = round === friends.length ? "complete" : "quiz";
+  feedback.textContent = "";
+  renderSlots(index);
+  renderDeck();
+  renderQuiz();
+  status.textContent = phase === "complete"
+    ? `You collected all ${friends.length} friends! Tap a card to see what they do.`
+    : `${name} joined your collection! Answer the next question to find another friend.`;
+  if (phase === "complete") document.querySelector("#restart").focus();
+  else quiz.querySelector(".answer").focus();
+}
+
+function startGame() {
+  playRequest++;
+  if (currentSound) {
+    currentSound.pause();
+    currentSound.currentTime = 0;
+  }
+  shuffledFriends = shuffle(friends);
+  shuffledQuestions = shuffle(questions).map(question => ({ ...question, answers: shuffle(question.answers) }));
+  slots = Array(friends.length).fill(null);
+  reward = null;
+  round = 0;
+  phase = "quiz";
+  feedback.textContent = "";
+  status.textContent = "Your new friends are waiting to be discovered! ♡";
+  document.querySelector("#restart").hidden = true;
+  document.querySelector("#total").textContent = friends.length;
+  renderSlots();
+  renderDeck();
+  renderQuiz();
+}
+
+toggle.addEventListener("click", () => {
+  muted = !muted;
+  playRequest++;
+  if (muted && currentSound) {
+    currentSound.pause();
+    currentSound.currentTime = 0;
+  }
+  toggle.setAttribute("aria-pressed", String(muted));
+  toggle.setAttribute("aria-label", muted ? "Unmute sounds" : "Mute sounds");
+  toggle.querySelector(".sound-label").textContent = muted ? "Sound off" : "Sound on";
+});
+
+document.querySelector("#restart").addEventListener("click", () => {
+  startGame();
+  quiz.querySelector(".answer").focus();
+});
+
+startGame();
