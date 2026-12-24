@@ -1,11 +1,11 @@
 const friends = [
-  { id: "biscuit", name: "Biscuit", coat: "Golden & cream bicolor", tag: "THE CHATTERBOX", description: "Always has a lot to squeak about", sound: "Wheek wheek!", audio: "assets/wheek.mp3" },
-  { id: "mochi", name: "Mochi", coat: "Self cream", tag: "THE SWEETHEART", description: "A little fluffball full of love", sound: "Purr purr!", audio: "assets/happy.mp3" },
-  { id: "pepper", name: "Pepper", coat: "Chocolate & cream bicolor", tag: "THE DREAMER", description: "A tiny pal with a big imagination", sound: "Chirp chirp!", audio: "assets/chirp.mp3" },
-  { id: "poppy", name: "Poppy", coat: "Black & white bicolor", tag: "THE POPCORNER", description: "Loves a joyful jump and twist", sound: "Popcorn!", motion: "popcorn", action: "does a popcorn jump!" },
-  { id: "clover", name: "Clover", coat: "Fawn & cream bicolor", tag: "THE PEEKABOO", description: "Loves a cozy little hideout", sound: "Peekaboo!", motion: "peek", action: "hides and peeks out!" },
-  { id: "truffle", name: "Truffle", coat: "Chocolate, tan & cream tricolor", tag: "THE STRUTTER", description: "Has a very wiggly walk", sound: "Rumble strut!", motion: "strut", action: "does a rumble-strut!" },
-  { id: "pickle", name: "Pickle", coat: "Black & rust patches", tag: "THE GRUMP", description: "A little chatter means give me space", sound: "Chatter chatter!", motion: "chatter", action: "chatters their teeth!", audio: "assets/chatter.mp3" }
+  { id: "biscuit", name: "Biscuit", coat: "Golden & cream bicolor", tag: "THE CHATTERBOX", description: "Always has a lot to squeak about", sound: "Wheek wheek!", audio: "assets/wheek.mp3", interests: "Chatting and snack-time announcements", favoriteFood: "Bell pepper", fact: "Guinea pigs may wheek when they anticipate food." },
+  { id: "mochi", name: "Mochi", coat: "Self cream", tag: "THE SWEETHEART", description: "A little fluffball full of love", sound: "Purr purr!", audio: "assets/happy.mp3", interests: "Cozy naps and quiet company", favoriteFood: "Romaine lettuce", fact: "Guinea pigs are social animals and enjoy guinea pig company." },
+  { id: "pepper", name: "Pepper", coat: "Chocolate & cream bicolor", tag: "THE DREAMER", description: "A tiny pal with a big imagination", sound: "Chirp chirp!", audio: "assets/chirp.mp3", interests: "Daydreaming and exploring tunnels", favoriteFood: "Cilantro", fact: "Some guinea pigs make a rare, birdlike chirping sound." },
+  { id: "poppy", name: "Poppy", coat: "Black & white bicolor", tag: "THE POPCORNER", description: "Loves a joyful jump and twist", sound: "Popcorn!", motion: "popcorn", action: "does a popcorn jump!", interests: "Jumping, twisting, and zooming", favoriteFood: "Green leaf lettuce", fact: "A sudden, joyful jump and twist is called popcorning." },
+  { id: "clover", name: "Clover", coat: "Fawn & cream bicolor", tag: "THE PEEKABOO", description: "Loves a cozy little hideout", sound: "Peekaboo!", motion: "peek", action: "hides and peeks out!", interests: "Peekaboo and cozy hideouts", favoriteFood: "Cucumber", fact: "Guinea pigs are prey animals and appreciate places to hide." },
+  { id: "truffle", name: "Truffle", coat: "Chocolate, tan & cream tricolor", tag: "THE STRUTTER", description: "Has a very wiggly walk", sound: "Rumble strut!", motion: "strut", action: "does a rumble-strut!", interests: "Wiggly walks and exploring", favoriteFood: "Parsley", fact: "Rumble-strutting can be part of courtship or social displays." },
+  { id: "pickle", name: "Pickle", coat: "Black & rust patches", tag: "THE GRUMP", description: "A little chatter means give me space", sound: "Chatter chatter!", motion: "chatter", action: "chatters their teeth!", audio: "assets/chatter.mp3", interests: "Personal space and peaceful naps", favoriteFood: "Green bell pepper", fact: "Teeth chattering can be a warning that a guinea pig wants space." }
 ];
 
 const questions = [
@@ -35,6 +35,7 @@ let slots;
 let reward;
 let round;
 let phase;
+const flippedFriends = new Set();
 
 function shuffle(items) {
   const result = [...items];
@@ -129,62 +130,73 @@ function playFriend(friend, button) {
 }
 
 function renderSlots(placedIndex = -1) {
+  const active = document.activeElement;
+  const activeFriend = active.closest(".collected-card")?.dataset.friendId;
+  const activeControl = active.classList.contains("flip-toggle") ? "flip" : "front";
+  let replacementFocus = null;
   cards.replaceChildren();
   slots.forEach((friend, index) => {
-    const button = document.createElement("button");
-    button.type = "button";
     if (friend) {
-      button.className = `card ${friend.id}${index === placedIndex ? " landed" : ""}`;
-      button.dataset.motion = friend.motion || "bounce";
-      button.setAttribute("aria-label", `${friend.name}, ${friend.coat}: ${friend.action || friend.sound}${friend.audio ? ", sound and movement" : ", movement only"}`);
-      button.innerHTML = `${portrait(friend)}<div class="card-info"><div><div class="name-row"><span class="name">${friend.name}</span><span class="tag">${friend.tag}</span></div><span class="coat">Coat: ${friend.coat}</span><span class="description">${friend.description}</span><span class="card-kind">${friend.audio ? "SOUND + MOVEMENT" : "MOVEMENT ONLY"}</span></div><span class="play-icon" aria-hidden="true">▶</span></div>`;
-      button.addEventListener("click", () => playFriend(friend, button));
-      button.addEventListener("animationend", event => {
-        if (event.target.classList.contains("pig")) button.classList.remove("playing");
+      const wrapper = document.createElement("div");
+      wrapper.className = `collected-card${index === placedIndex ? " landed" : ""}`;
+      wrapper.dataset.friendId = friend.id;
+      const flipped = flippedFriends.has(friend.id);
+      wrapper.innerHTML = `<div class="card-flipper${flipped ? " flipped" : ""}">
+        <button type="button" class="card card-front ${friend.id}" data-motion="${friend.motion || "bounce"}" aria-label="${friend.name}, ${friend.coat}: ${friend.action || friend.sound}${friend.audio ? ", sound and movement" : ", movement only"}">
+          ${portrait(friend)}<div class="card-info"><div><div class="name-row"><span class="name">${friend.name}</span><span class="tag">${friend.tag}</span></div><span class="coat">Coat: ${friend.coat}</span><span class="description">${friend.description}</span><span class="card-kind">${friend.audio ? "SOUND + MOVEMENT" : "MOVEMENT ONLY"}</span></div><span class="play-icon" aria-hidden="true">▶</span></div>
+        </button>
+        <div class="card-back" id="${friend.id}-details" aria-hidden="${!flipped}">
+          <span class="details-kicker">✿ &nbsp; MEET THE SQUEAK SQUAD</span>
+          <h3>All about ${friend.name}</h3>
+          <dl><div><dt>INTERESTS</dt><dd>${friend.interests}</dd></div><div><dt>FAVORITE FOOD</dt><dd>${friend.favoriteFood}</dd></div><div><dt>GUINEA PIG FACT</dt><dd>${friend.fact}</dd></div></dl>
+          <p>Imaginary favorites · real guinea pig facts</p>
+        </div>
+      </div>
+      <button type="button" class="flip-toggle" aria-label="Flip ${friend.name}'s card" aria-controls="${friend.id}-details" aria-expanded="${flipped}">${flipped ? "↻ Back to card" : "↻ See details"}</button>`;
+      const front = wrapper.querySelector(".card-front");
+      const back = wrapper.querySelector(".card-back");
+      const flipper = wrapper.querySelector(".card-flipper");
+      const flip = wrapper.querySelector(".flip-toggle");
+      if (friend.id === activeFriend) replacementFocus = activeControl === "flip" ? flip : front;
+      front.inert = flipped;
+      front.setAttribute("aria-hidden", String(flipped));
+      front.addEventListener("click", () => playFriend(friend, front));
+      front.addEventListener("animationend", event => {
+        if (event.target.classList.contains("pig")) front.classList.remove("playing");
       });
+      flip.addEventListener("click", () => {
+        const isFlipped = flipper.classList.toggle("flipped");
+        if (isFlipped) flippedFriends.add(friend.id);
+        else flippedFriends.delete(friend.id);
+        front.inert = isFlipped;
+        front.setAttribute("aria-hidden", String(isFlipped));
+        back.setAttribute("aria-hidden", String(!isFlipped));
+        flip.setAttribute("aria-expanded", String(isFlipped));
+        flip.textContent = isFlipped ? "↻ Back to card" : "↻ See details";
+      });
+      cards.append(wrapper);
     } else {
-      button.className = "empty-slot";
-      button.setAttribute("aria-label", `Empty collection slot ${index + 1}${reward ? ", place your card here" : ""}`);
-      button.innerHTML = `<span class="slot-star">✳</span><strong>YOUR NEXT FRIEND</strong><span>Slot ${index + 1}</span>`;
-      button.addEventListener("click", () => placeReward(index));
-      button.addEventListener("dragover", event => {
-        if (phase === "reward") {
-          event.preventDefault();
-          event.dataTransfer.dropEffect = "move";
-          button.classList.add("drag-over");
-        }
-      });
-      button.addEventListener("dragleave", () => button.classList.remove("drag-over"));
-      button.addEventListener("drop", event => {
-        event.preventDefault();
-        button.classList.remove("drag-over");
-        if (reward && event.dataTransfer.getData("text/plain") === reward.id) placeReward(index);
-      });
+      const slot = document.createElement("div");
+      slot.className = "empty-slot";
+      slot.setAttribute("role", "img");
+      slot.setAttribute("aria-label", `Empty collection slot ${index + 1}`);
+      slot.innerHTML = `<span class="slot-star">✳</span><strong>YOUR NEXT FRIEND</strong><span>Slot ${index + 1}</span>`;
+      cards.append(slot);
     }
-    cards.append(button);
   });
   document.querySelector("#discovered").textContent = slots.filter(Boolean).length;
+  replacementFocus?.focus({ preventScroll: true });
 }
 
 function renderDeck() {
   deckStage.replaceChildren();
-  if (phase === "reward") {
-    const card = document.createElement("button");
-    card.type = "button";
+  if (phase === "revealing") {
+    const card = document.createElement("div");
     card.className = `reward-card card ${reward.id}`;
-    card.draggable = true;
-    card.setAttribute("aria-label", `${reward.name}, ${reward.coat} card. Drag to an empty slot, or select an empty slot to place it.`);
+    card.setAttribute("aria-label", `${reward.name}, ${reward.coat} card`);
     card.innerHTML = `${portrait(reward)}<div class="reward-name">${reward.name} <span>✦</span><small>${reward.coat}</small></div>`;
-    card.addEventListener("dragstart", event => {
-      event.dataTransfer.setData("text/plain", reward.id);
-      event.dataTransfer.effectAllowed = "move";
-    });
-    card.addEventListener("click", () => {
-      status.textContent = `Now choose an empty slot for ${reward.name}.`;
-      cards.querySelector(".empty-slot")?.focus();
-    });
     deckStage.append(card);
-    deckHint.textContent = "Drag your card to a slot, or tap an empty slot!";
+    deckHint.textContent = `${reward.name} is joining your collection!`;
   } else if (phase === "complete") {
     deckStage.innerHTML = '<div class="deck-complete" aria-hidden="true">♥</div>';
     deckHint.textContent = "The whole squeak squad is here!";
@@ -226,11 +238,14 @@ function renderQuiz() {
       renderDeck();
       setTimeout(() => {
         reward = shuffledFriends[round];
-        phase = "reward";
+        phase = "revealing";
         renderDeck();
-        renderSlots();
-        status.textContent = `${reward.name} is ready! Drag the card to an empty slot, or tap a slot.`;
-        deckStage.querySelector(".reward-card").focus();
+        status.textContent = `${reward.name} is joining your collection!`;
+        setTimeout(() => {
+          const index = slots.findIndex(slot => !slot);
+          if (index === -1) throw new Error("Cannot place a card: the collection is full.");
+          placeReward(index);
+        }, 900);
       }, 800);
     });
     options.append(button);
@@ -239,8 +254,9 @@ function renderQuiz() {
 }
 
 function placeReward(index) {
-  if (phase !== "reward" || !reward || slots[index]) return;
+  if (phase !== "revealing" || !reward || slots[index]) return;
   const name = reward.name;
+  const friendId = reward.id;
   slots[index] = reward;
   reward = null;
   round++;
@@ -252,9 +268,18 @@ function placeReward(index) {
   status.textContent = phase === "complete"
     ? `You collected all ${friends.length} friends! Tap a card to see what they do.`
     : `${name} joined your collection! Answer the next question to find another friend.`;
-  if (phase === "complete") document.querySelector("#restart").focus();
-  else quiz.querySelector(".answer").focus();
+  window.dispatchEvent(new CustomEvent("cuycard:discovered", { detail: { friendId } }));
+  if (document.activeElement === document.body) {
+    if (phase === "complete") document.querySelector("#restart").focus();
+    else quiz.querySelector(".answer").focus();
+  }
 }
+
+window.getCuycardDiscoveries = () => slots.filter(Boolean).map(friend => friend.id);
+window.getCuycardStamp = id => {
+  const friend = friends.find(item => item.id === id);
+  return friend ? pigIllustration(friend) : "";
+};
 
 function startGame() {
   playRequest++;
@@ -265,6 +290,7 @@ function startGame() {
   shuffledFriends = shuffle(friends);
   shuffledQuestions = shuffle(questions).map(question => ({ ...question, answers: shuffle(question.answers) }));
   slots = Array(friends.length).fill(null);
+  flippedFriends.clear();
   reward = null;
   round = 0;
   phase = "quiz";
@@ -295,3 +321,4 @@ document.querySelector("#restart").addEventListener("click", () => {
 });
 
 startGame();
+window.dispatchEvent(new Event("cuycard:ready"));

@@ -24,6 +24,10 @@
   <meta name="twitter:image:alt" content="A guinea pig card beside the words Little cards. Big squeaks.">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <div class="page">
@@ -66,13 +70,15 @@
 
       <section class="play-area" aria-label="Guinea pig collection">
         <div class="section-heading">
-          <div><span class="section-kicker">THE SQUEAK SQUAD</span><h2>Your little collection <span>✳</span></h2><p class="collection-instruction">Drop a card into an empty slot, or tap a slot to place it.</p></div>
+          <div><span class="section-kicker">THE SQUEAK SQUAD</span><h2>Your little collection <span>✳</span></h2><p class="collection-instruction">Answer correctly to unlock a friend. Their card drops into a slot automatically! Tap a card to play, or flip it to learn more.</p></div>
           <div class="collection"><span class="collection-heart">♥</span><span><strong id="discovered">0</strong> / <span id="total">7</span> collected</span></div>
         </div>
         <div class="cards" id="cards"></div>
         <div class="status" id="status" role="status" aria-live="polite">Your new friends are waiting to be discovered! ♡</div>
         <button class="restart" id="restart" type="button" hidden>↻ Play again</button>
       </section>
+
+      <div id="stamp-book-root"></div>
 
       <section class="bottom-note">
         <span class="flower">✿</span>

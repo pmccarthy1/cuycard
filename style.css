@@ -133,8 +133,9 @@ footer a{color:inherit}footer span:last-child{text-align:right;font-size:10px;fo
 @keyframes shuffle-left{50%{transform:translateX(-35px) rotate(-23deg)}}
 @keyframes shuffle-right{50%{transform:translateX(35px) rotate(23deg)}}
 @keyframes shuffle-front{50%{transform:translateY(-13px) rotate(5deg)}}
-.reward-card{width:150px;flex:none;cursor:grab;animation:reveal .4s ease-out}
-.reward-card:active{cursor:grabbing}.reward-card .portrait{height:145px}.reward-card .portrait:before{width:125px;height:125px;top:10px}.reward-card .portrait:after{bottom:12px}
+.reward-card{width:150px;flex:none;cursor:default;animation:reveal .4s ease-out}
+.reward-card:hover{transform:none;box-shadow:0 6px 18px rgba(100,77,47,.035)}
+.reward-card .portrait{height:145px}.reward-card .portrait:before{width:125px;height:125px;top:10px}.reward-card .portrait:after{bottom:12px}
 .reward-card .pig{width:145px;height:135px}.reward-card .sound-bubble{top:9px;right:9px;font-size:8px;padding:5px 7px}.reward-card .sparkle.one{top:26px}.reward-card .sparkle.two{top:53px}
 .reward-name{padding:9px;text-align:center;font-family:Nunito,sans-serif;font-weight:900;color:#625345}.reward-name span{color:var(--accent)}
 .reward-name small{display:block;font-family:"DM Sans",sans-serif;font-size:9px;font-weight:700;line-height:1.3;color:#8f8777}
@@ -142,13 +143,57 @@ footer a{color:inherit}footer span:last-child{text-align:right;font-size:10px;fo
 .deck-complete{display:grid;place-items:center;width:120px;height:120px;border-radius:50%;background:#e8d9c6;color:#d99485;font-size:45px}
 .play-area{margin-top:42px}
 .collection-instruction{color:#a49a89;font-size:11px;margin-top:6px;line-height:1.5}
-.empty-slot{min-height:337px;display:flex;flex-direction:column;gap:10px;justify-content:center;align-items:center;border:2px dashed #ded4c2;border-radius:18px;background:#f8f4e9;color:#b8ad99;cursor:pointer;transition:background .2s,border-color .2s}
-.empty-slot:hover,.empty-slot.drag-over{background:#f4eadb;border-color:#d6a780}
+.empty-slot{min-height:337px;display:flex;flex-direction:column;gap:10px;justify-content:center;align-items:center;border:2px dashed #ded4c2;border-radius:18px;background:#f8f4e9;color:#b8ad99}
 .empty-slot strong{font-size:9px;letter-spacing:1.5px}.empty-slot>span:last-child{font-size:11px}
 .slot-star{font-size:32px;color:#d9c8ac}
-.card.landed{animation:land .45s cubic-bezier(.2,.8,.3,1)}
+.collected-card{position:relative;min-width:0;perspective:1200px}
+.card-flipper{display:grid;height:100%;transform-style:preserve-3d;transition:transform .5s ease}
+.card-flipper.flipped{transform:rotateY(180deg)}
+.card-front,.card-back{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.card-front{width:100%;height:100%}
+.card-front:hover{transform:none}
+.card-front .card-info{padding-bottom:62px}
+.card-back{display:flex;flex-direction:column;align-items:flex-start;border:1px solid #eae1d2;border-radius:18px;padding:24px 20px 62px;background:#fffaf0;color:#51483b;transform:rotateY(180deg);box-shadow:0 6px 18px rgba(100,77,47,.035)}
+.details-kicker{font-size:9px;font-weight:700;letter-spacing:1.3px;color:#b59e82}
+.card-back h3{margin:12px 0 15px;font-family:Nunito,sans-serif;font-size:23px;line-height:1.2}
+.card-back dl{display:grid;gap:13px;margin:0}
+.card-back dt{font-size:9px;font-weight:700;letter-spacing:1px;color:#c08d70}
+.card-back dd{margin:4px 0 0;font-size:13px;line-height:1.4;color:#746b5d}
+.card-back p{margin-top:auto;padding-top:15px;font-size:10px;line-height:1.4;color:#aa9d89}
+.flip-toggle{position:absolute;z-index:2;bottom:15px;left:20px;border:1px solid #eadbcc;border-radius:20px;padding:8px 12px;background:#fffdf8;color:#a4775f;font-size:11px;font-weight:700;cursor:pointer}
+.flip-toggle:hover{background:#f8eddf}
+.flip-toggle:focus-visible{outline:3px solid #ab725b;outline-offset:3px}
+.collected-card.landed{animation:land .45s cubic-bezier(.2,.8,.3,1)}
 @keyframes land{0%{opacity:0;transform:translateY(-45px) rotate(-4deg) scale(.9)}70%{opacity:1;transform:translateY(5px) rotate(1deg)}100%{transform:none}}
 .restart{display:block;margin:10px auto 0;border:0;border-radius:30px;background:#d99470;padding:11px 20px;color:white;font-size:12px;font-weight:700;cursor:pointer}
 .restart[hidden]{display:none}.restart:hover{background:#c98460}
 @media(max-width:700px){.intro{padding-bottom:32px}.parade-heading{padding:12px 12px 0;font-size:8px;letter-spacing:1px}.parade-scene{padding:8px 5% 10px}.parade-track{gap:1px}.parade-pig span{font-size:8px}.parade-scene:after{height:25px}.parade-flower{font-size:12px}.game-board{grid-template-columns:1fr}.quiz-panel{padding:25px 22px 18px}.quiz-panel h3{font-size:22px;margin-top:20px}.deck-panel{padding:22px}.deck-stage{height:198px}.play-area{margin-top:34px}.section-heading{align-items:flex-start;gap:10px}.collection{white-space:nowrap}.empty-slot{min-height:180px}.cards .portrait{height:230px}}
 @media(prefers-reduced-motion:reduce){.reward-card,.shuffling .deck-back,.parade.running .parade-track,.parade.running .parade-pig .pig,.parade.running .paw-left,.parade.running .paw-right{animation:none}.parade-replay{display:none}}
+
+.stamp-book{margin:45px 0 15px;padding:30px;border:1px solid #e7dcc9;border-radius:22px;background:#f8f0df;box-shadow:0 8px 25px rgba(100,77,47,.04)}
+.stamp-heading,.book-collection-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.stamp-heading p,.book-collection-heading p,.book-account p,.book-auth>p{margin-top:7px;color:#8f8474;font-size:12px;line-height:1.5}
+.book-auth,.book-account{margin-top:20px;padding:18px;border-radius:14px;background:#fffaf0}
+.book-auth form{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.book-auth label,.reset-page label{display:grid;gap:6px;color:#74695b;font-size:11px;font-weight:700}
+.book-auth input,.reset-page input{min-width:190px;padding:10px;border:1px solid #e2d7c6;border-radius:9px;background:#fff;color:#51483b;font:inherit}
+.book-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.stamp-button{border:0;border-radius:20px;padding:10px 15px;background:#d99470;color:#fff;font-size:11px;font-weight:700;cursor:pointer}
+.stamp-button.secondary{border:1px solid #e5d6c6;background:#fffdf8;color:#9e755e}
+.stamp-button:disabled,.stamp-link:disabled{opacity:.55;cursor:default}
+.stamp-button:focus-visible,.stamp-link:focus-visible,.book-auth input:focus-visible,.book-notifications input:focus-visible,.reset-page input:focus-visible{outline:3px solid #ab725b;outline-offset:3px}
+.stamp-link{border:0;padding:3px 0;background:none;color:#a4775f;text-decoration:underline;font-size:11px;font-weight:700;cursor:pointer}
+.book-account{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.book-account p{margin:0}.book-notifications{display:flex;align-items:center;gap:7px;color:#74695b;font-size:11px}
+.book-message{min-height:18px;margin-top:10px;color:#a36d58;font-size:12px;line-height:1.5}
+.book-collections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+.book-collection{padding:20px;border:1px solid #eadfcf;border-radius:14px;background:#fffdf6}
+.book-collection-heading h3{margin:0;font:800 19px Nunito,sans-serif;color:#625345}.book-collection-heading strong{color:#a7957d;font-size:11px;white-space:nowrap}
+.book-stamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:18px}
+.book-stamp{min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 3px;border:2px dashed #ded4c2;border-radius:6px;background:#faf7ef;color:#b9ae9d;text-align:center}
+.book-stamp.found{border-color:#fff;background:var(--stamp-color);color:#675749;outline:1px dashed #c9b8a5;outline-offset:-5px}
+.book-stamp>span{font-size:27px;line-height:1}.book-stamp strong{font:800 11px Nunito,sans-serif}.book-stamp small{font-size:7px;font-weight:700;letter-spacing:.5px}
+.stamp-art.card,.stamp-art.card:hover{width:55px;height:46px;align-items:center;justify-content:center;overflow:visible;border:0;background:transparent;box-shadow:none;transform:none;cursor:default}
+.stamp-art .pig{width:54px;height:46px;max-width:none}
+.reset-page{max-width:520px;margin:50px auto;padding:0 20px}.reset-page .book-auth{display:grid;gap:14px}.reset-page>p{margin:14px 0}.reset-page a{color:#a4775f}
+@media(max-width:700px){.stamp-book{padding:20px 14px}.book-collections{grid-template-columns:1fr}.book-stamps{grid-template-columns:repeat(4,minmax(0,1fr))}.book-auth form{display:grid}.book-auth input{width:100%}.book-account{align-items:flex-start;flex-direction:column}}
