@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { PGlite } from "@electric-sql/pglite";
 import { readBook, saveDiscoveries, sendPendingNotifications, setNotifications } from "../lib/book.js";
-import { friends } from "../lib/catalog.js";
+import { collections, friends } from "../lib/catalog.js";
 
 async function setup() {
   const db = new PGlite();
@@ -34,22 +34,39 @@ test("saves discoveries per user and queues each new stamp and completed collect
     assert.equal(rows.find(row => row.event_key === "collection:sounds").state, "pending");
     await saveDiscoveries("one", friends.map(friend => friend.id), true, sql);
     rows = (await db.query("SELECT event_key, state FROM cuycard_notifications WHERE user_id = 'one' ORDER BY event_key")).rows;
-    assert.equal(rows.length, friends.length + 2);
+    assert.equal(rows.length, friends.length + collections.length);
     assert.equal(rows.find(row => row.event_key === "collection:movements").state, "pending");
+    assert.equal(rows.find(row => row.event_key === "collection:foods").state, "pending");
   } finally {
     await db.close();
   }
 });
 
-test("completing movement friends does not require sound friends", async () => {
+test("completing movement friends does not require other collections", async () => {
   const { db, sql } = await setup();
   try {
-    const movementIds = friends.filter(friend => !friend.sound).map(friend => friend.id);
+    const movementIds = friends.filter(friend => friend.category === "movements").map(friend => friend.id);
     await setNotifications("one", true, sql);
     await saveDiscoveries("one", movementIds, true, sql);
     const rows = (await db.query("SELECT event_key FROM cuycard_notifications WHERE user_id = 'one'")).rows;
     assert.ok(rows.some(row => row.event_key === "collection:movements"));
     assert.ok(!rows.some(row => row.event_key === "collection:sounds"));
+    assert.ok(!rows.some(row => row.event_key === "collection:foods"));
+  } finally {
+    await db.close();
+  }
+});
+
+test("existing discoveries count toward the new food collection", async () => {
+  const { db, sql } = await setup();
+  try {
+    await db.query("INSERT INTO cuycard_discoveries (user_id, friend_id) VALUES ('one', 'willow'), ('one', 'dottie'), ('one', 'gus')");
+    await setNotifications("one", true, sql);
+    await saveDiscoveries("one", ["maple"], true, sql);
+    assert.deepEqual(new Set((await readBook("one", sql)).discoveries), new Set(["willow", "dottie", "gus", "maple"]));
+    const rows = (await db.query("SELECT event_key FROM cuycard_notifications WHERE user_id = 'one'")).rows;
+    assert.ok(rows.some(row => row.event_key === "collection:foods"));
+    assert.ok(!rows.some(row => row.event_key === "collection:movements"));
   } finally {
     await db.close();
   }

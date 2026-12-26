@@ -196,7 +196,7 @@ export default function StampBook() {
                 {found && gameReady
                   ? <div className={`stamp-art card ${friend.id}`} aria-hidden="true" dangerouslySetInnerHTML={{ __html: window.getCuycardStamp(friend.id) }} />
                   : <span aria-hidden="true">?</span>}
-                <strong>{friend.name}</strong><small>{found ? "DISCOVERED" : "TO DISCOVER"}</small>
+                <strong>{friend.name}</strong>{friend.food && <small>{friend.food}</small>}<small>{found ? "DISCOVERED" : "TO DISCOVER"}</small>
               </div>;
             })}</div>
           </section>;

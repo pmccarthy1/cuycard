@@ -6,15 +6,17 @@ import { collections, friends, validDiscoveryIds } from "../lib/catalog.js";
 
 test("only known discoveries in a non-empty bounded batch are accepted", () => {
   assert.equal(validDiscoveryIds(["biscuit", "poppy"]), true);
+  assert.equal(validDiscoveryIds(["maple"]), true);
   assert.equal(validDiscoveryIds([]), false);
   assert.equal(validDiscoveryIds(["unknown"]), false);
   assert.equal(validDiscoveryIds(["biscuit", null]), false);
   assert.equal(validDiscoveryIds(Array(friends.length + 1).fill("biscuit")), false);
 });
 
-test("sound and movement collections are separate and cover all friends", () => {
+test("three separate collections each contain four friends", () => {
   const sound = collections.find(collection => collection.id === "sounds");
   const movement = collections.find(collection => collection.id === "movements");
+  const foods = collections.find(collection => collection.id === "foods");
   assert.equal(sound.friends.some(friend => friend.id === "poppy"), false);
   assert.equal(sound.friends.some(friend => friend.id === "biscuit"), true);
   assert.equal(movement.friends.some(friend => friend.id === "poppy"), true);
@@ -22,6 +24,11 @@ test("sound and movement collections are separate and cover all friends", () => 
   const ids = collections.flatMap(collection => collection.friends.map(friend => friend.id));
   assert.equal(new Set(ids).size, friends.length);
   assert.equal(ids.length, friends.length);
+  assert.equal(friends.length, 12);
+  assert.deepEqual(collections.map(collection => collection.friends.length), [4, 4, 4]);
+  assert.deepEqual(foods.friends.map(friend => [friend.id, friend.food]), [
+    ["willow", "Lettuce"], ["dottie", "Hay"], ["gus", "Pellets"], ["maple", "Veggies"]
+  ]);
 });
 
 test("the playable friends match the stamp book and every friend can be unlocked", async () => {
@@ -31,7 +38,10 @@ test("the playable friends match the stamp book and every friend can be unlocked
   assert.equal(data.questions.length, friends.length);
   for (const friend of data.friends) {
     assert.ok(friend.coat && friend.interests && friend.favoriteFood && friend.fact);
-    assert.equal(Boolean(friend.audio), friends.find(item => item.id === friend.id).sound);
+    const entry = friends.find(item => item.id === friend.id);
+    assert.equal(Boolean(friend.audio), entry.category === "sounds");
+    assert.equal(friend.food, entry.food);
+    if (entry.category === "foods") assert.ok(friend.foodIcon);
   }
   for (const question of data.questions) assert.ok(question.answers.includes(question.correct));
 });

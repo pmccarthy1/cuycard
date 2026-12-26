@@ -7,9 +7,10 @@ const friends = [
   { id: "truffle", name: "Truffle", coat: "Chocolate, tan & cream tricolor", tag: "THE STRUTTER", description: "Has a very wiggly walk", sound: "Rumble strut!", motion: "strut", action: "does a rumble-strut!", interests: "Wiggly walks and exploring", favoriteFood: "Parsley", fact: "Rumble-strutting can be part of courtship or social displays." },
   { id: "pickle", name: "Pickle", coat: "Black & rust patches", tag: "THE GRUMP", description: "A little chatter means give me space", sound: "Chatter chatter!", motion: "chatter", action: "chatters their teeth!", audio: "assets/chatter.mp3", interests: "Personal space and peaceful naps", favoriteFood: "Green bell pepper", fact: "Teeth chattering can be a warning that a guinea pig wants space." },
   { id: "hazel", name: "Hazel", coat: "Golden & white crested", tag: "THE SNIFFER", description: "Always follows a fascinating scent", sound: "Sniff sniff!", motion: "sniff", action: "sniffs around!", interests: "Exploring hay piles and finding herbs", favoriteFood: "Basil", fact: "Guinea pigs use their keen sense of smell to explore their surroundings." },
-  { id: "willow", name: "Willow", coat: "Black & cream Abyssinian", tag: "THE WIGGLER", description: "A rosette-haired bundle of wiggles", sound: "Wiggle wiggle!", motion: "wiggle", action: "does a little wiggle!", interests: "Winding tunnels and gentle wiggles", favoriteFood: "Red bell pepper", fact: "Abyssinian guinea pigs have distinctive swirls of hair called rosettes." },
-  { id: "dottie", name: "Dottie", coat: "Lilac & white teddy", tag: "THE STRETCHER", description: "Knows the joy of a cozy stretch", sound: "Big stretch!", motion: "stretch", action: "has a big stretch!", interests: "Soft bedding and lazy stretches", favoriteFood: "Romaine lettuce", fact: "Teddy guinea pigs are known for their short, plush-looking coats." },
-  { id: "gus", name: "Gus", coat: "Silver agouti American", tag: "THE ZOOMER", description: "Always ready for a little dash", sound: "Zoom zoom!", motion: "zoom", action: "does a speedy zoom!", interests: "Dashing through tunnels and exploring", favoriteFood: "Cilantro", fact: "Guinea pigs need room to run and explore in a safe enclosure." }
+  { id: "willow", name: "Willow", coat: "Black & cream Abyssinian", tag: "THE LEAF LOVER", description: "Loves a leafy lettuce lunch", sound: "Leafy lunch!", motion: "wiggle", action: "does a little wiggle!", interests: "Winding tunnels and leafy lunches", favoriteFood: "Romaine lettuce", food: "Lettuce", foodIcon: "🥬", fact: "Romaine lettuce is one leafy green guinea pigs can enjoy as part of a varied diet." },
+  { id: "dottie", name: "Dottie", coat: "Lilac & white teddy", tag: "THE HAY HELPER", description: "Happiest in a pile of fresh hay", sound: "Hooray for hay!", motion: "stretch", action: "has a big stretch!", interests: "Cozy hay piles and lazy stretches", favoriteFood: "Grass hay", food: "Hay", foodIcon: "🌾", fact: "Guinea pigs need unlimited grass hay, which helps keep their teeth and digestion healthy." },
+  { id: "gus", name: "Gus", coat: "Silver agouti American", tag: "THE PELLET PAL", description: "A little bowl makes a big adventure", sound: "Pellet time!", motion: "zoom", action: "does a speedy zoom!", interests: "Dashing through tunnels and mealtimes", favoriteFood: "Guinea pig pellets", food: "Pellets", foodIcon: "🥣", fact: "Plain, vitamin-C-fortified guinea pig pellets supplement a hay-based diet." },
+  { id: "maple", name: "Maple", coat: "Rust & white Dutch", tag: "THE VEGGIE FAN", description: "Likes a colorful mix of veggies", sound: "Veggie time!", motion: "tilt", action: "gives a curious head tilt!", interests: "Meeting friends and exploring the veggie patch", favoriteFood: "Bell pepper and cucumber", food: "Veggies", foodIcon: "🫑", fact: "A variety of guinea-pig-safe vegetables adds nutrients; bell peppers provide vitamin C." }
 ];
 
 const questions = [
@@ -23,7 +24,8 @@ const questions = [
   { question: "Which sense helps guinea pigs explore their surroundings?", answers: ["Smell", "Echolocation", "Magnetism"], correct: "Smell", fact: "Guinea pigs use their sense of smell to explore and recognize their surroundings." },
   { question: "What are an Abyssinian guinea pig's hair swirls called?", answers: ["Rosettes", "Stripes", "Feathers"], correct: "Rosettes", fact: "Abyssinian guinea pigs have distinctive swirls of hair called rosettes." },
   { question: "What kind of coat is a teddy guinea pig known for?", answers: ["Short and plush", "Feathered", "Covered in scales"], correct: "Short and plush", fact: "Teddy guinea pigs have short, plush-looking coats." },
-  { question: "What should a guinea pig always have available to drink?", answers: ["Fresh water", "Soda", "Coffee"], correct: "Fresh water", fact: "Guinea pigs need access to clean, fresh water every day." }
+  { question: "What should a guinea pig always have available to drink?", answers: ["Fresh water", "Soda", "Coffee"], correct: "Fresh water", fact: "Guinea pigs need access to clean, fresh water every day." },
+  { question: "What is special about a guinea pig's teeth?", answers: ["They keep growing", "They glow in the dark", "They fall out every week"], correct: "They keep growing", fact: "Guinea pigs' teeth grow continuously throughout their lives." }
 ];
 
 const cards = document.querySelector("#cards");
@@ -62,7 +64,8 @@ function pigIllustration(friend) {
     hazel: '<path d="M106 52q-9-12 3-10 4-13 14-4 10-10 15 3 12-2 7 11-19 13-39 0z" fill="#fffaf0"/>',
     willow: '<g fill="none" stroke="#84776e" stroke-width="4" stroke-linecap="round"><path d="M53 93q-12-10 2-16 13-5 15 8t-12 9q-7-3 0-9"/><path d="M185 93q12-10-2-16-13-5-15 8t12 9q7-3 0-9"/></g>',
     dottie: '<g fill="#a998ae"><ellipse cx="57" cy="91" rx="13" ry="17"/><ellipse cx="186" cy="81" rx="15" ry="12"/><ellipse cx="194" cy="117" rx="8" ry="10"/></g>',
-    gus: '<g stroke="#c3c4c0" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M45 95l10-6m-15 23l10-6m4 23l10-6m130-28l10-6m-9 23l10-6m-14 23l10-6"/></g>'
+    gus: '<g stroke="#c3c4c0" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M45 95l10-6m-15 23l10-6m4 23l10-6m130-28l10-6m-9 23l10-6m-14 23l10-6"/></g>',
+    maple: '<path d="M63 63c14-12 30-18 46-19-9 12-10 30-21 39-9 8-22 8-32 4-5-8-2-17 7-24z" fill="#9e593e"/><path d="M141 44c16 1 32 7 46 19 9 7 12 16 7 24-10 4-23 4-32-4-11-9-12-27-21-39z" fill="#9e593e"/>'
   };
   return `<svg class="pig" viewBox="0 0 250 220" aria-hidden="true">
     <ellipse cx="70" cy="176" rx="26" ry="15" fill="#b67e68" opacity=".55"/>
@@ -94,7 +97,8 @@ function pigIllustration(friend) {
 
 function portrait(friend) {
   const hideout = friend.motion === "peek" ? '<svg class="hideout" viewBox="0 0 220 100" aria-hidden="true"><path d="M10 100V53Q10 10 110 10t100 43v47z" fill="#c5906c"/><path d="M20 53Q110 -8 200 53" fill="none" stroke="#ad795b" stroke-width="5"/><path d="M70 100V77a40 40 0 0 1 80 0v23z" fill="#845f4c"/><path d="M30 66h24m111 0h24" stroke="#dfad86" stroke-width="4" stroke-linecap="round"/></svg>' : "";
-  return `<div class="portrait"><span class="sparkle one">✦</span><span class="sparkle two">✳</span><span class="sound-bubble">${friend.sound}</span>${pigIllustration(friend)}${hideout}</div>`;
+  const food = friend.food ? `<span class="food-badge"><span aria-hidden="true">${friend.foodIcon}</span> ${friend.food}</span>` : "";
+  return `<div class="portrait"><span class="sparkle one">✦</span><span class="sparkle two">✳</span><span class="sound-bubble">${friend.sound}</span>${pigIllustration(friend)}${hideout}${food}</div>`;
 }
 
 const parade = document.querySelector(".parade");
@@ -154,8 +158,8 @@ function renderSlots(placedIndex = -1) {
       wrapper.dataset.friendId = friend.id;
       const flipped = flippedFriends.has(friend.id);
       wrapper.innerHTML = `<div class="card-flipper${flipped ? " flipped" : ""}">
-        <button type="button" class="card card-front ${friend.id}" data-motion="${friend.motion || "bounce"}" aria-label="${friend.name}, ${friend.coat}: ${friend.action || friend.sound}${friend.audio ? ", sound and movement" : ", movement only"}">
-          ${portrait(friend)}<div class="card-info"><div><div class="name-row"><span class="name">${friend.name}</span><span class="tag">${friend.tag}</span></div><span class="coat">Coat: ${friend.coat}</span><span class="description">${friend.description}</span><span class="card-kind">${friend.audio ? "SOUND + MOVEMENT" : "MOVEMENT ONLY"}</span></div><span class="play-icon" aria-hidden="true">▶</span></div>
+        <button type="button" class="card card-front ${friend.id}" data-motion="${friend.motion || "bounce"}" aria-label="${friend.name}, ${friend.coat}: ${friend.action || friend.sound}${friend.food ? `, food friend: ${friend.food}, movement only` : friend.audio ? ", sound and movement" : ", movement only"}">
+          ${portrait(friend)}<div class="card-info"><div><div class="name-row"><span class="name">${friend.name}</span><span class="tag">${friend.tag}</span></div><span class="coat">Coat: ${friend.coat}</span><span class="description">${friend.description}</span><span class="card-kind">${friend.food ? `FOOD FRIEND · ${friend.food.toUpperCase()}` : friend.audio ? "SOUND + MOVEMENT" : "MOVEMENT ONLY"}</span></div><span class="play-icon" aria-hidden="true">▶</span></div>
         </button>
         <div class="card-back" id="${friend.id}-details" aria-hidden="${!flipped}">
           <span class="details-kicker">✿ &nbsp; MEET THE SQUEAK SQUAD</span>

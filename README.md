@@ -14,4 +14,4 @@ Use Node.js 22 or newer, then run `npm install` and `npm run dev`. The game runs
 
 Players can opt in to discovery and collection-completion emails. Failed notification attempts remain pending and can be retried from the book. Sign-in emails are handled by Neon Auth, not the stamp-book notification setting.
 
-Each friend belongs to one stamp-book collection: recorded sounds or movements. Existing discoveries remain saved when collections change. Collection-completion notifications are sent at most once per collection.
+Each friend belongs to one of three stamp-book collections: recorded sounds, movements, or foods. Existing discoveries remain saved when collections change. Collection-completion notifications are sent at most once per collection.

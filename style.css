@@ -46,6 +46,7 @@ h2 span{color:#dfb46e;font-size:18px}
 .card.willow{--bg:#e9e7da;--fur:#59504c;--patch:#e7d5b9;--ear:#a7847e;--ground:#d1cfbc;--accent:#8d8874}
 .card.dottie{--bg:#f0e8f2;--fur:#f8f5ef;--patch:#f8f5ef;--ear:#c7a6b0;--ground:#e0d3e2;--accent:#a18ca8}
 .card.gus{--bg:#e4edf0;--fur:#777e80;--patch:#bbc1bd;--ear:#b39591;--ground:#cbdcdf;--accent:#829ea6}
+.card.maple{--bg:#f6e5d7;--fur:#bb7756;--patch:#fff4e2;--ear:#ca8f7d;--ground:#e9cdb8;--accent:#b9785a}
 .portrait{height:260px;position:relative;overflow:hidden;background:var(--bg);display:flex;align-items:end;justify-content:center}
 .portrait:before{content:"";position:absolute;width:210px;height:210px;left:50%;top:20px;transform:translateX(-50%);border-radius:50%;background:rgba(255,255,255,.24)}
 .portrait:after{content:"";position:absolute;width:75%;height:28px;bottom:30px;border-radius:50%;background:var(--ground);opacity:.65}
@@ -57,6 +58,8 @@ h2 span{color:#dfb46e;font-size:18px}
 .sparkle.one{top:48px;left:13%}.sparkle.two{top:87px;right:13%;font-size:15px}.sparkle.three{bottom:53px;left:17%;font-size:11px}
 .sound-bubble{position:absolute;z-index:3;top:24px;right:25px;background:#fffdf8;color:var(--accent);border-radius:20px;padding:7px 10px;font-size:10px;font-weight:700;box-shadow:0 3px 8px #0000000a;transform:rotate(6deg)}
 .sound-bubble:after{content:"";position:absolute;bottom:-4px;left:12px;width:9px;height:9px;background:#fffdf8;transform:rotate(45deg)}
+.food-badge{position:absolute;z-index:3;bottom:15px;left:14px;border-radius:20px;padding:6px 9px;background:#fffdf8;color:#786e5d;font-size:10px;font-weight:700;box-shadow:0 3px 8px #0000000a}
+.food-badge span{font-size:15px;vertical-align:middle}
 .card-info{padding:18px 20px 19px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .name-row{display:flex;align-items:center;gap:8px}
 .name{font-family:Nunito,sans-serif;font-weight:900;font-size:19px;color:#51483b}
@@ -76,6 +79,7 @@ h2 span{color:#dfb46e;font-size:18px}
 .card.playing[data-motion="wiggle"] .pig{animation:wiggle 1.2s ease-in-out}
 .card.playing[data-motion="stretch"] .pig{animation:stretch 1.5s ease-in-out}
 .card.playing[data-motion="zoom"] .pig{animation:zoom 1.2s ease-in-out}
+.card.playing[data-motion="tilt"] .pig{animation:tilt 1.3s ease-in-out}
 @keyframes pop{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-18px) rotate(-5deg)}60%{transform:translateY(-8px) rotate(5deg)}}
 @keyframes bubble{0%{transform:scale(.6) rotate(-10deg)}65%{transform:scale(1.2) rotate(8deg)}100%{transform:scale(1) rotate(6deg)}}
 @keyframes popcorn{0%,100%{transform:none}20%{transform:translateY(-45px) rotate(-16deg)}40%{transform:translateY(0) rotate(4deg)}65%{transform:translateY(-34px) rotate(15deg)}85%{transform:translateY(0) rotate(-3deg)}}
@@ -86,6 +90,7 @@ h2 span{color:#dfb46e;font-size:18px}
 @keyframes wiggle{0%,100%{transform:none}20%,60%{transform:rotate(-9deg) scaleX(1.04)}40%,80%{transform:rotate(9deg) scaleX(1.04)}}
 @keyframes stretch{0%,100%{transform:none}35%,65%{transform:scaleX(1.18) scaleY(.88) translateY(8px)}}
 @keyframes zoom{0%,100%{transform:none}25%{transform:translateX(35px) rotate(7deg)}55%{transform:translateX(-35px) rotate(-7deg)}80%{transform:translateX(15px) rotate(4deg)}}
+@keyframes tilt{0%,100%{transform:none}30%{transform:rotate(-12deg)}65%{transform:rotate(12deg)}}
 .status{text-align:center;min-height:42px;padding:15px 0 0;color:#a99d88;font-size:11px}.status span{color:#d89179}
 .bottom-note{display:flex;align-items:center;justify-content:center;gap:15px;text-align:center;padding:28px 0 35px;color:#8e8978}
 .bottom-note strong{font-family:Nunito,sans-serif;font-size:13px;color:#756e5e}.bottom-note p{font-size:11px;margin-top:4px;color:#aaa392}
@@ -149,6 +154,7 @@ footer a{color:inherit}footer span:last-child{text-align:right;font-size:10px;fo
 .reward-card:hover{transform:none;box-shadow:0 6px 18px rgba(100,77,47,.035)}
 .reward-card .portrait{height:145px}.reward-card .portrait:before{width:125px;height:125px;top:10px}.reward-card .portrait:after{bottom:12px}
 .reward-card .pig{width:145px;height:135px}.reward-card .sound-bubble{top:9px;right:9px;font-size:8px;padding:5px 7px}.reward-card .sparkle.one{top:26px}.reward-card .sparkle.two{top:53px}
+.reward-card .food-badge{bottom:6px;left:6px;padding:4px 6px;font-size:8px}.reward-card .food-badge span{font-size:12px}
 .reward-name{padding:9px;text-align:center;font-family:Nunito,sans-serif;font-weight:900;color:#625345}.reward-name span{color:var(--accent)}
 .reward-name small{display:block;font-family:"DM Sans",sans-serif;font-size:9px;font-weight:700;line-height:1.3;color:#8f8777}
 @keyframes reveal{from{opacity:0;transform:translateY(-20px) rotate(-8deg) scale(.8)}to{opacity:1;transform:none}}
@@ -179,7 +185,7 @@ footer a{color:inherit}footer span:last-child{text-align:right;font-size:10px;fo
 @keyframes land{0%{opacity:0;transform:translateY(-45px) rotate(-4deg) scale(.9)}70%{opacity:1;transform:translateY(5px) rotate(1deg)}100%{transform:none}}
 .restart{display:block;margin:10px auto 0;border:0;border-radius:30px;background:#d99470;padding:11px 20px;color:white;font-size:12px;font-weight:700;cursor:pointer}
 .restart[hidden]{display:none}.restart:hover{background:#c98460}
-@media(max-width:700px){.intro{padding-bottom:32px}.parade-heading{padding:12px 12px 0;font-size:8px;letter-spacing:1px}.parade-scene{padding:8px 5% 10px}.parade-track{grid-template-columns:repeat(4,minmax(0,1fr));gap:1px}.parade-pig span{font-size:8px}.parade-scene:after{height:25px}.parade-flower{font-size:12px}.game-board{grid-template-columns:1fr}.quiz-panel{padding:25px 22px 18px}.quiz-panel h3{font-size:22px;margin-top:20px}.deck-panel{padding:22px}.deck-stage{height:198px}.play-area{margin-top:34px}.section-heading{align-items:flex-start;gap:10px}.collection{white-space:nowrap}.empty-slot{min-height:180px}.cards .portrait{height:230px}}
+@media(max-width:700px){.intro{padding-bottom:32px}.parade-heading{padding:12px 12px 0;font-size:8px;letter-spacing:1px}.parade-scene{padding:8px 5% 10px}.parade-track{gap:1px}.parade-pig span{font-size:8px}.parade-scene:after{height:25px}.parade-flower{font-size:12px}.game-board{grid-template-columns:1fr}.quiz-panel{padding:25px 22px 18px}.quiz-panel h3{font-size:22px;margin-top:20px}.deck-panel{padding:22px}.deck-stage{height:198px}.play-area{margin-top:34px}.section-heading{align-items:flex-start;gap:10px}.collection{white-space:nowrap}.empty-slot{min-height:180px}.cards .portrait{height:230px}}
 @media(prefers-reduced-motion:reduce){.reward-card,.shuffling .deck-back,.parade.running .parade-track,.parade.running .parade-pig .pig,.parade.running .paw-left,.parade.running .paw-right{animation:none}.parade-replay{display:none}}
 
 .stamp-book{margin:45px 0 15px;padding:30px;border:1px solid #e7dcc9;border-radius:22px;background:#f8f0df;box-shadow:0 8px 25px rgba(100,77,47,.04)}
@@ -198,14 +204,14 @@ footer a{color:inherit}footer span:last-child{text-align:right;font-size:10px;fo
 .book-account{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
 .book-account p{margin:0}.book-notifications{display:flex;align-items:center;gap:7px;color:#74695b;font-size:11px}
 .book-message{min-height:18px;margin-top:10px;color:#a36d58;font-size:12px;line-height:1.5}
-.book-collections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+.book-collections{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:12px}
 .book-collection{padding:20px;border:1px solid #eadfcf;border-radius:14px;background:#fffdf6}
 .book-collection-heading h3{margin:0;font:800 19px Nunito,sans-serif;color:#625345}.book-collection-heading strong{color:#a7957d;font-size:11px;white-space:nowrap}
 .book-stamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:18px}
 .book-stamp{min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 3px;border:2px dashed #ded4c2;border-radius:6px;background:#faf7ef;color:#b9ae9d;text-align:center}
 .book-stamp.found{border-color:#fff;background:var(--stamp-color);color:#675749;outline:1px dashed #c9b8a5;outline-offset:-5px}
 .book-stamp>span{font-size:27px;line-height:1}.book-stamp strong{font:800 11px Nunito,sans-serif}.book-stamp small{font-size:7px;font-weight:700;letter-spacing:.5px}
-.stamp-art.card,.stamp-art.card:hover{width:55px;height:46px;align-items:center;justify-content:center;overflow:visible;border:0;background:transparent;box-shadow:none;transform:none;cursor:default}
-.stamp-art .pig{width:54px;height:46px;max-width:none}
+.stamp-art.card,.stamp-art.card:hover{width:55px;max-width:100%;height:46px;align-items:center;justify-content:center;overflow:visible;border:0;background:transparent;box-shadow:none;transform:none;cursor:default}
+.stamp-art .pig{width:54px;height:46px;max-width:100%}
 .reset-page{max-width:520px;margin:50px auto;padding:0 20px}.reset-page .book-auth{display:grid;gap:14px}.reset-page>p{margin:14px 0}.reset-page a{color:#a4775f}
 @media(max-width:700px){.stamp-book{padding:20px 14px}.book-collections{grid-template-columns:1fr}.book-stamps{grid-template-columns:repeat(4,minmax(0,1fr))}.book-auth form{display:grid}.book-auth input{width:100%}.book-account{align-items:flex-start;flex-direction:column}}
