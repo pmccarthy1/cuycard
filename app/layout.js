@@ -9,14 +9,14 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName: "Cuycard",
-    title: "Cuycard | Little cards. Big squeaks.",
+    title: "Cuycard | Little friends. Big squeaks.",
     description: "Answer guinea pig trivia, collect adorable cards, and discover their sounds and moves.",
     url: "/",
-    images: [{ url: "/assets/social-card.png", width: 1200, height: 630, alt: "A guinea pig card beside the words Little cards. Big squeaks." }]
+    images: [{ url: "/assets/social-card.png", width: 1200, height: 630, alt: "A guinea pig card beside the words Little friends. Big squeaks." }]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cuycard | Little cards. Big squeaks.",
+    title: "Cuycard | Little friends. Big squeaks.",
     description: "Answer guinea pig trivia, collect adorable cards, and discover their sounds and moves.",
     images: ["/assets/social-card.png"]
   }
