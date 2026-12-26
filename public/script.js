@@ -5,7 +5,11 @@ const friends = [
   { id: "poppy", name: "Poppy", coat: "Black & white bicolor", tag: "THE POPCORNER", description: "Loves a joyful jump and twist", sound: "Popcorn!", motion: "popcorn", action: "does a popcorn jump!", interests: "Jumping, twisting, and zooming", favoriteFood: "Green leaf lettuce", fact: "A sudden, joyful jump and twist is called popcorning." },
   { id: "clover", name: "Clover", coat: "Fawn & cream bicolor", tag: "THE PEEKABOO", description: "Loves a cozy little hideout", sound: "Peekaboo!", motion: "peek", action: "hides and peeks out!", interests: "Peekaboo and cozy hideouts", favoriteFood: "Cucumber", fact: "Guinea pigs are prey animals and appreciate places to hide." },
   { id: "truffle", name: "Truffle", coat: "Chocolate, tan & cream tricolor", tag: "THE STRUTTER", description: "Has a very wiggly walk", sound: "Rumble strut!", motion: "strut", action: "does a rumble-strut!", interests: "Wiggly walks and exploring", favoriteFood: "Parsley", fact: "Rumble-strutting can be part of courtship or social displays." },
-  { id: "pickle", name: "Pickle", coat: "Black & rust patches", tag: "THE GRUMP", description: "A little chatter means give me space", sound: "Chatter chatter!", motion: "chatter", action: "chatters their teeth!", audio: "assets/chatter.mp3", interests: "Personal space and peaceful naps", favoriteFood: "Green bell pepper", fact: "Teeth chattering can be a warning that a guinea pig wants space." }
+  { id: "pickle", name: "Pickle", coat: "Black & rust patches", tag: "THE GRUMP", description: "A little chatter means give me space", sound: "Chatter chatter!", motion: "chatter", action: "chatters their teeth!", audio: "assets/chatter.mp3", interests: "Personal space and peaceful naps", favoriteFood: "Green bell pepper", fact: "Teeth chattering can be a warning that a guinea pig wants space." },
+  { id: "hazel", name: "Hazel", coat: "Golden & white crested", tag: "THE SNIFFER", description: "Always follows a fascinating scent", sound: "Sniff sniff!", motion: "sniff", action: "sniffs around!", interests: "Exploring hay piles and finding herbs", favoriteFood: "Basil", fact: "Guinea pigs use their keen sense of smell to explore their surroundings." },
+  { id: "willow", name: "Willow", coat: "Black & cream Abyssinian", tag: "THE WIGGLER", description: "A rosette-haired bundle of wiggles", sound: "Wiggle wiggle!", motion: "wiggle", action: "does a little wiggle!", interests: "Winding tunnels and gentle wiggles", favoriteFood: "Red bell pepper", fact: "Abyssinian guinea pigs have distinctive swirls of hair called rosettes." },
+  { id: "dottie", name: "Dottie", coat: "Lilac & white teddy", tag: "THE STRETCHER", description: "Knows the joy of a cozy stretch", sound: "Big stretch!", motion: "stretch", action: "has a big stretch!", interests: "Soft bedding and lazy stretches", favoriteFood: "Romaine lettuce", fact: "Teddy guinea pigs are known for their short, plush-looking coats." },
+  { id: "gus", name: "Gus", coat: "Silver agouti American", tag: "THE ZOOMER", description: "Always ready for a little dash", sound: "Zoom zoom!", motion: "zoom", action: "does a speedy zoom!", interests: "Dashing through tunnels and exploring", favoriteFood: "Cilantro", fact: "Guinea pigs need room to run and explore in a safe enclosure." }
 ];
 
 const questions = [
@@ -15,7 +19,11 @@ const questions = [
   { question: "What is a guinea pig's joyful jump often called?", answers: ["Popcorning", "Moonwalking", "Tap dancing"], correct: "Popcorning", fact: "A happy guinea pig may suddenly jump and twist, like popcorn popping." },
   { question: "What can help a guinea pig feel safe?", answers: ["A cozy hideout", "A loud alarm", "An empty open cage"], correct: "A cozy hideout", fact: "Guinea pigs are prey animals and appreciate places to hide." },
   { question: "What can rumble-strutting be part of?", answers: ["Courtship or dominance", "Learning to fly", "Growing longer ears"], correct: "Courtship or dominance", fact: "Rumble-strutting can be part of courtship or social displays." },
-  { question: "What might teeth chattering mean?", answers: ["Please give me space", "I want a dance lesson", "I'm asking for a bath"], correct: "Please give me space", fact: "Teeth chattering can be a warning that a guinea pig feels threatened or annoyed." }
+  { question: "What might teeth chattering mean?", answers: ["Please give me space", "I want a dance lesson", "I'm asking for a bath"], correct: "Please give me space", fact: "Teeth chattering can be a warning that a guinea pig feels threatened or annoyed." },
+  { question: "Which sense helps guinea pigs explore their surroundings?", answers: ["Smell", "Echolocation", "Magnetism"], correct: "Smell", fact: "Guinea pigs use their sense of smell to explore and recognize their surroundings." },
+  { question: "What are an Abyssinian guinea pig's hair swirls called?", answers: ["Rosettes", "Stripes", "Feathers"], correct: "Rosettes", fact: "Abyssinian guinea pigs have distinctive swirls of hair called rosettes." },
+  { question: "What kind of coat is a teddy guinea pig known for?", answers: ["Short and plush", "Feathered", "Covered in scales"], correct: "Short and plush", fact: "Teddy guinea pigs have short, plush-looking coats." },
+  { question: "What should a guinea pig always have available to drink?", answers: ["Fresh water", "Soda", "Coffee"], correct: "Fresh water", fact: "Guinea pigs need access to clean, fresh water every day." }
 ];
 
 const cards = document.querySelector("#cards");
@@ -50,7 +58,11 @@ function pigIllustration(friend) {
   const markings = {
     poppy: '<path d="M66 59C82 46 99 42 119 43c9 20 1 36-8 47-8 10-10 26-18 37-8 10-24 8-35-1-12-10-17-23-14-38 3-13 10-22 22-29z" fill="#454144"/>',
     truffle: '<path d="M45 87c10-21 25-32 44-37-4 17-11 26-13 44-1 16-2 28-14 36-10 7-20 1-24-9-4-10-1-23 7-34z" fill="#604b45"/>',
-    pickle: '<path d="M48 75c12-14 25-19 38-23-4 15-13 26-13 40-1 13 0 25-11 33-10 7-21 2-25-8-4-11 1-28 11-42z" fill="#4a3e3a"/><path d="M179 65c17 10 28 24 31 43 2 12-6 22-17 19-9-3-13-15-16-26-3-13-7-26 2-36z" fill="#4a3e3a"/>'
+    pickle: '<path d="M48 75c12-14 25-19 38-23-4 15-13 26-13 40-1 13 0 25-11 33-10 7-21 2-25-8-4-11 1-28 11-42z" fill="#4a3e3a"/><path d="M179 65c17 10 28 24 31 43 2 12-6 22-17 19-9-3-13-15-16-26-3-13-7-26 2-36z" fill="#4a3e3a"/>',
+    hazel: '<path d="M106 52q-9-12 3-10 4-13 14-4 10-10 15 3 12-2 7 11-19 13-39 0z" fill="#fffaf0"/>',
+    willow: '<g fill="none" stroke="#84776e" stroke-width="4" stroke-linecap="round"><path d="M53 93q-12-10 2-16 13-5 15 8t-12 9q-7-3 0-9"/><path d="M185 93q12-10-2-16-13-5-15 8t12 9q7-3 0-9"/></g>',
+    dottie: '<g fill="#a998ae"><ellipse cx="57" cy="91" rx="13" ry="17"/><ellipse cx="186" cy="81" rx="15" ry="12"/><ellipse cx="194" cy="117" rx="8" ry="10"/></g>',
+    gus: '<g stroke="#c3c4c0" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M45 95l10-6m-15 23l10-6m4 23l10-6m130-28l10-6m-9 23l10-6m-14 23l10-6"/></g>'
   };
   return `<svg class="pig" viewBox="0 0 250 220" aria-hidden="true">
     <ellipse cx="70" cy="176" rx="26" ry="15" fill="#b67e68" opacity=".55"/>

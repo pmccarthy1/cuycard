@@ -34,8 +34,22 @@ test("saves discoveries per user and queues each new stamp and completed collect
     assert.equal(rows.find(row => row.event_key === "collection:sounds").state, "pending");
     await saveDiscoveries("one", friends.map(friend => friend.id), true, sql);
     rows = (await db.query("SELECT event_key, state FROM cuycard_notifications WHERE user_id = 'one' ORDER BY event_key")).rows;
-    assert.equal(rows.length, 9);
+    assert.equal(rows.length, friends.length + 2);
     assert.equal(rows.find(row => row.event_key === "collection:movements").state, "pending");
+  } finally {
+    await db.close();
+  }
+});
+
+test("completing movement friends does not require sound friends", async () => {
+  const { db, sql } = await setup();
+  try {
+    const movementIds = friends.filter(friend => !friend.sound).map(friend => friend.id);
+    await setNotifications("one", true, sql);
+    await saveDiscoveries("one", movementIds, true, sql);
+    const rows = (await db.query("SELECT event_key FROM cuycard_notifications WHERE user_id = 'one'")).rows;
+    assert.ok(rows.some(row => row.event_key === "collection:movements"));
+    assert.ok(!rows.some(row => row.event_key === "collection:sounds"));
   } finally {
     await db.close();
   }

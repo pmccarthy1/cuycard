@@ -42,6 +42,10 @@ h2 span{color:#dfb46e;font-size:18px}
 .card.clover{--bg:#e5eee1;--fur:#b79374;--patch:#f6ead8;--ear:#d8a09a;--ground:#cbdcc5;--accent:#8ca87c}
 .card.truffle{--bg:#e7e2ee;--fur:#b28d71;--patch:#f3e6d3;--ear:#c19691;--ground:#d1c5db;--accent:#9b88ad}
 .card.pickle{--bg:#f4e0d9;--fur:#bc795c;--patch:#bc795c;--ear:#b97770;--ground:#e6bbb0;--accent:#bd7a69}
+.card.hazel{--bg:#f7ecd5;--fur:#cf9d59;--patch:#f8edd8;--ear:#d69b88;--ground:#e9d4ad;--accent:#bd8e58}
+.card.willow{--bg:#e9e7da;--fur:#59504c;--patch:#e7d5b9;--ear:#a7847e;--ground:#d1cfbc;--accent:#8d8874}
+.card.dottie{--bg:#f0e8f2;--fur:#f8f5ef;--patch:#f8f5ef;--ear:#c7a6b0;--ground:#e0d3e2;--accent:#a18ca8}
+.card.gus{--bg:#e4edf0;--fur:#777e80;--patch:#bbc1bd;--ear:#b39591;--ground:#cbdcdf;--accent:#829ea6}
 .portrait{height:260px;position:relative;overflow:hidden;background:var(--bg);display:flex;align-items:end;justify-content:center}
 .portrait:before{content:"";position:absolute;width:210px;height:210px;left:50%;top:20px;transform:translateX(-50%);border-radius:50%;background:rgba(255,255,255,.24)}
 .portrait:after{content:"";position:absolute;width:75%;height:28px;bottom:30px;border-radius:50%;background:var(--ground);opacity:.65}
@@ -68,12 +72,20 @@ h2 span{color:#dfb46e;font-size:18px}
 .card.playing[data-motion="peek"] .pig{animation:peek 1.8s ease-in-out}
 .card.playing[data-motion="strut"] .pig{animation:strut 1.5s ease-in-out}
 .card.playing[data-motion="chatter"] .pig{animation:chatter 1s ease-in-out}
+.card.playing[data-motion="sniff"] .pig{animation:sniff 1.2s ease-in-out}
+.card.playing[data-motion="wiggle"] .pig{animation:wiggle 1.2s ease-in-out}
+.card.playing[data-motion="stretch"] .pig{animation:stretch 1.5s ease-in-out}
+.card.playing[data-motion="zoom"] .pig{animation:zoom 1.2s ease-in-out}
 @keyframes pop{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-18px) rotate(-5deg)}60%{transform:translateY(-8px) rotate(5deg)}}
 @keyframes bubble{0%{transform:scale(.6) rotate(-10deg)}65%{transform:scale(1.2) rotate(8deg)}100%{transform:scale(1) rotate(6deg)}}
 @keyframes popcorn{0%,100%{transform:none}20%{transform:translateY(-45px) rotate(-16deg)}40%{transform:translateY(0) rotate(4deg)}65%{transform:translateY(-34px) rotate(15deg)}85%{transform:translateY(0) rotate(-3deg)}}
 @keyframes peek{0%,100%{transform:translateY(0)}30%,48%{transform:translateY(220px)}65%,78%{transform:translateY(115px)}}
 @keyframes strut{0%,100%{transform:none}15%,45%,75%{transform:translateX(-10px) rotate(-7deg)}30%,60%,90%{transform:translateX(10px) rotate(7deg)}}
 @keyframes chatter{0%,100%{transform:none}10%,30%,50%,70%,90%{transform:translateX(-4px) rotate(-2deg)}20%,40%,60%,80%{transform:translateX(4px) rotate(2deg)}}
+@keyframes sniff{0%,100%{transform:none}25%,65%{transform:translateY(4px) rotate(-4deg)}45%,85%{transform:translateY(0) rotate(4deg)}}
+@keyframes wiggle{0%,100%{transform:none}20%,60%{transform:rotate(-9deg) scaleX(1.04)}40%,80%{transform:rotate(9deg) scaleX(1.04)}}
+@keyframes stretch{0%,100%{transform:none}35%,65%{transform:scaleX(1.18) scaleY(.88) translateY(8px)}}
+@keyframes zoom{0%,100%{transform:none}25%{transform:translateX(35px) rotate(7deg)}55%{transform:translateX(-35px) rotate(-7deg)}80%{transform:translateX(15px) rotate(4deg)}}
 .status{text-align:center;min-height:42px;padding:15px 0 0;color:#a99d88;font-size:11px}.status span{color:#d89179}
 .bottom-note{display:flex;align-items:center;justify-content:center;gap:15px;text-align:center;padding:28px 0 35px;color:#8e8978}
 .bottom-note strong{font-family:Nunito,sans-serif;font-size:13px;color:#756e5e}.bottom-note p{font-size:11px;margin-top:4px;color:#aaa392}
@@ -91,7 +103,7 @@ footer a{color:inherit}footer span:last-child{text-align:right;font-size:10px;fo
 .parade-replay:focus-visible{outline:3px solid #ab725b;outline-offset:3px}
 .parade-scene{position:relative;overflow:hidden;padding:0 8% 10px}
 .parade-scene:after{content:"";position:absolute;left:0;right:0;bottom:0;height:35px;background:#dfead4}
-.parade-track{position:relative;z-index:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;gap:4px}
+.parade-track{position:relative;z-index:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;gap:4px}
 .parade-pig.card,.parade-pig.card:hover{align-items:center;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none;transform:none;transition:none;cursor:default}
 .parade-pig .pig{width:100%;height:auto;max-width:128px}
 .parade-pig span{position:relative;color:#859479;font-size:10px;font-weight:700}
@@ -167,7 +179,7 @@ footer a{color:inherit}footer span:last-child{text-align:right;font-size:10px;fo
 @keyframes land{0%{opacity:0;transform:translateY(-45px) rotate(-4deg) scale(.9)}70%{opacity:1;transform:translateY(5px) rotate(1deg)}100%{transform:none}}
 .restart{display:block;margin:10px auto 0;border:0;border-radius:30px;background:#d99470;padding:11px 20px;color:white;font-size:12px;font-weight:700;cursor:pointer}
 .restart[hidden]{display:none}.restart:hover{background:#c98460}
-@media(max-width:700px){.intro{padding-bottom:32px}.parade-heading{padding:12px 12px 0;font-size:8px;letter-spacing:1px}.parade-scene{padding:8px 5% 10px}.parade-track{gap:1px}.parade-pig span{font-size:8px}.parade-scene:after{height:25px}.parade-flower{font-size:12px}.game-board{grid-template-columns:1fr}.quiz-panel{padding:25px 22px 18px}.quiz-panel h3{font-size:22px;margin-top:20px}.deck-panel{padding:22px}.deck-stage{height:198px}.play-area{margin-top:34px}.section-heading{align-items:flex-start;gap:10px}.collection{white-space:nowrap}.empty-slot{min-height:180px}.cards .portrait{height:230px}}
+@media(max-width:700px){.intro{padding-bottom:32px}.parade-heading{padding:12px 12px 0;font-size:8px;letter-spacing:1px}.parade-scene{padding:8px 5% 10px}.parade-track{grid-template-columns:repeat(4,minmax(0,1fr));gap:1px}.parade-pig span{font-size:8px}.parade-scene:after{height:25px}.parade-flower{font-size:12px}.game-board{grid-template-columns:1fr}.quiz-panel{padding:25px 22px 18px}.quiz-panel h3{font-size:22px;margin-top:20px}.deck-panel{padding:22px}.deck-stage{height:198px}.play-area{margin-top:34px}.section-heading{align-items:flex-start;gap:10px}.collection{white-space:nowrap}.empty-slot{min-height:180px}.cards .portrait{height:230px}}
 @media(prefers-reduced-motion:reduce){.reward-card,.shuffling .deck-back,.parade.running .parade-track,.parade.running .parade-pig .pig,.parade.running .paw-left,.parade.running .paw-right{animation:none}.parade-replay{display:none}}
 
 .stamp-book{margin:45px 0 15px;padding:30px;border:1px solid #e7dcc9;border-radius:22px;background:#f8f0df;box-shadow:0 8px 25px rgba(100,77,47,.04)}

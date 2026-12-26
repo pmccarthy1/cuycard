@@ -13,3 +13,5 @@ Use Node.js 22 or newer, then run `npm install` and `npm run dev`. The game runs
 5. Add the required variables to a private `.env.local` for local testing, or test in a configured Vercel preview. Never commit credentials.
 
 Players can opt in to discovery and collection-completion emails. Failed notification attempts remain pending and can be retried from the book. Sign-in emails are handled by Neon Auth, not the stamp-book notification setting.
+
+Each friend belongs to one stamp-book collection: recorded sounds or movements. Existing discoveries remain saved when collections change. Collection-completion notifications are sent at most once per collection.
