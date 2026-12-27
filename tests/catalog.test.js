@@ -45,3 +45,18 @@ test("the playable friends match the stamp book and every friend can be unlocked
   }
   for (const question of data.questions) assert.ok(question.answers.includes(question.correct));
 });
+
+test("each food friend has a distinct snack illustration", async () => {
+  const script = await readFile(new URL("../public/script.js", import.meta.url), "utf8");
+  const data = runInNewContext(`${script.split("const cards =")[0]}\n${script.slice(script.indexOf("function pigIllustration("), script.indexOf("function portrait("))}\n({ friends, pigIllustration })`);
+  const snacks = data.friends.filter(friend => friend.food).map(friend => {
+    const illustration = data.pigIllustration(friend);
+    const snack = illustration.match(/<g class="nibble-food">([\s\S]*?)<\/g>/);
+    assert.ok(snack, `${friend.name} needs a snack illustration`);
+    assert.doesNotMatch(snack[1], /undefined/);
+    return snack[1];
+  });
+  assert.equal(new Set(snacks).size, 4);
+  assert.doesNotMatch(data.pigIllustration(data.friends.find(friend => friend.id === "poppy")), /nibble-food/);
+  assert.throws(() => data.pigIllustration({ id: "unknown", food: "Unknown" }), /Missing snack illustration/);
+});

@@ -67,6 +67,14 @@ function pigIllustration(friend) {
     gus: '<g stroke="#c3c4c0" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M45 95l10-6m-15 23l10-6m4 23l10-6m130-28l10-6m-9 23l10-6m-14 23l10-6"/></g>',
     maple: '<path d="M63 63c14-12 30-18 46-19-9 12-10 30-21 39-9 8-22 8-32 4-5-8-2-17 7-24z" fill="#9e593e"/><path d="M141 44c16 1 32 7 46 19 9 7 12 16 7 24-10 4-23 4-32-4-11-9-12-27-21-39z" fill="#9e593e"/>'
   };
+  const snacks = {
+    Lettuce: '<path d="M125 144c-7-10-19-5-16 4-7 6-2 17 7 17 5 5 13 5 18 0 9 0 14-11 7-17 3-9-9-14-16-4z" fill="#8bbd70"/><path d="M125 161v-14m0 9-8-6m8 6 8-6" fill="none" stroke="#e0edb3" stroke-width="2" stroke-linecap="round"/>',
+    Hay: '<g fill="none" stroke-linecap="round" stroke-width="3"><path d="M117 166l14-23m-7 24 6-23m2 23-5-23" stroke="#c49a59"/><path d="M120 159l-5-5m13 1 5-6m-5 12 6-3" stroke="#a9b775"/></g>',
+    Pellets: '<g fill="#9c7d52" stroke="#7f6849" stroke-width="1"><rect x="113" y="149" width="9" height="6" rx="3" transform="rotate(-20 117 152)"/><rect x="124" y="147" width="9" height="6" rx="3" transform="rotate(18 128 150)"/><rect x="119" y="156" width="10" height="6" rx="3"/></g>',
+    Veggies: '<path d="M125 147c-7-5-14-1-14 6 0 9 7 14 14 12 7 2 14-3 14-12 0-7-7-11-14-6z" fill="#df7663"/><path d="M125 147v-5m-5 3 5 2 5-3" fill="none" stroke="#749b63" stroke-width="3" stroke-linecap="round"/>'
+  };
+  const snack = friend.food ? snacks[friend.food] : "";
+  if (friend.food && !snack) throw new Error(`Missing snack illustration for ${friend.food}.`);
   return `<svg class="pig" viewBox="0 0 250 220" aria-hidden="true">
     <ellipse cx="70" cy="176" rx="26" ry="15" fill="#b67e68" opacity=".55"/>
     <ellipse cx="181" cy="176" rx="26" ry="15" fill="#b67e68" opacity=".55"/>
@@ -82,10 +90,13 @@ function pigIllustration(friend) {
     <circle cx="90" cy="109" r="2.8" fill="#fff"/><circle cx="164" cy="109" r="2.8" fill="#fff"/>
     <ellipse cx="70" cy="132" rx="12" ry="6" fill="#eaa19c" opacity=".55"/>
     <ellipse cx="180" cy="132" rx="12" ry="6" fill="#eaa19c" opacity=".55"/>
-    <ellipse cx="113" cy="137" rx="17" ry="12" fill="#fffaf1"/>
-    <ellipse cx="137" cy="137" rx="17" ry="12" fill="#fffaf1"/>
-    <path d="M119 130 Q125 126 131 130 Q130 137 125 138 Q120 137 119 130" fill="#b67c79"/>
-    <path d="M125 138v5m0 0q-5 5-9 0m9 0q5 5 9 0" fill="none" stroke="#9e7165" stroke-width="1.5" stroke-linecap="round"/>
+    <g class="muzzle">
+      <ellipse cx="113" cy="137" rx="17" ry="12" fill="#fffaf1"/>
+      <ellipse cx="137" cy="137" rx="17" ry="12" fill="#fffaf1"/>
+      <path d="M119 130 Q125 126 131 130 Q130 137 125 138 Q120 137 119 130" fill="#b67c79"/>
+      <path d="M125 138v5m0 0q-5 5-9 0m9 0q5 5 9 0" fill="none" stroke="#9e7165" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    ${snack ? `<g class="nibble-food">${snack}</g>` : ""}
     <g stroke="#ad8c7e" stroke-width="1.2" stroke-linecap="round" opacity=".7">
       <path d="M103 136l-24-4m24 8l-24 2m68-6l24-4m-24 8l24 2"/>
     </g>
@@ -122,8 +133,12 @@ paradeTrack.addEventListener("animationend", event => {
 parade.querySelector(".parade-replay").addEventListener("click", playParade);
 playParade();
 
+function friendAction(friend) {
+  return `${friend.food ? `nibbles ${friend.food.toLowerCase()} and ` : ""}${friend.action || friend.sound}`;
+}
+
 function playFriend(friend, button) {
-  status.textContent = friend.action ? `${friend.name} ${friend.action}${friend.audio ? "" : " (Movement only.)"}` : `${friend.name} says ${friend.sound}`;
+  status.textContent = friend.action ? `${friend.name} ${friendAction(friend)}${friend.audio ? "" : " (Movement only.)"}` : `${friend.name} says ${friend.sound}`;
   button.classList.remove("playing");
   void button.offsetWidth;
   button.classList.add("playing");
@@ -158,7 +173,7 @@ function renderSlots(placedIndex = -1) {
       wrapper.dataset.friendId = friend.id;
       const flipped = flippedFriends.has(friend.id);
       wrapper.innerHTML = `<div class="card-flipper${flipped ? " flipped" : ""}">
-        <button type="button" class="card card-front ${friend.id}" data-motion="${friend.motion || "bounce"}" aria-label="${friend.name}, ${friend.coat}: ${friend.action || friend.sound}${friend.food ? `, food friend: ${friend.food}, movement only` : friend.audio ? ", sound and movement" : ", movement only"}">
+        <button type="button" class="card card-front ${friend.id}" data-motion="${friend.motion || "bounce"}"${friend.food ? ' data-food="true"' : ""} aria-label="${friend.name}, ${friend.coat}: ${friendAction(friend)}${friend.food ? `, food friend: ${friend.food}, movement only` : friend.audio ? ", sound and movement" : ", movement only"}">
           ${portrait(friend)}<div class="card-info"><div><div class="name-row"><span class="name">${friend.name}</span><span class="tag">${friend.tag}</span></div><span class="coat">Coat: ${friend.coat}</span><span class="description">${friend.description}</span><span class="card-kind">${friend.food ? `FOOD FRIEND · ${friend.food.toUpperCase()}` : friend.audio ? "SOUND + MOVEMENT" : "MOVEMENT ONLY"}</span></div><span class="play-icon" aria-hidden="true">▶</span></div>
         </button>
         <div class="card-back" id="${friend.id}-details" aria-hidden="${!flipped}">
